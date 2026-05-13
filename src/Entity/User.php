@@ -10,6 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -34,10 +35,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?string $password = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 100, nullable: true)]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 100)]
+    #[ORM\Column(length: 100, nullable: true)]
     private ?string $prenom = null;
 
     #[ORM\Column(length: 20, nullable: true)]
@@ -49,11 +50,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
     private ?\DateTime $dateNaissance = null;
 
-    #[ORM\Column]
-    private ?bool $isVerified = null;
+
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $confirmationToken = null;
+
+    public function getConfirmationToken(): ?string
+{
+    return $this->confirmationToken;
+}
+
+public function setConfirmationToken(?string $confirmationToken): static
+{
+    $this->confirmationToken = $confirmationToken;
+    return $this;
+}
+
+
+#[ORM\Column(length: 255, nullable: true)]
+private ?string $emailVerificationToken = null;
+
+  #[ORM\Column(type: 'boolean')]
+   private bool $isVerified = false;
+
+   /* #[ORM\Column]
+    private ?bool $isVerified = null;*/
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
+
+    /* ajouté*/
+
+
+    #
+    //  Pour la réinitialisation du mot de passe
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $resetPasswordToken = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $resetPasswordExpiresAt = null;
+
+    
+
 
     /**
      * @var Collection<int, Commande>
@@ -216,7 +253,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function isVerified(): ?bool
+    public function isVerified(): bool
     {
         return $this->isVerified;
     }
@@ -247,6 +284,39 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->commandes;
     }
+
+
+
+    // Getter/Setter pour resetPasswordToken
+public function getResetPasswordToken(): ?string
+{
+    return $this->resetPasswordToken;
+}
+
+public function setResetPasswordToken(?string $resetPasswordToken): static
+{
+    $this->resetPasswordToken = $resetPasswordToken;
+    return $this;
+}
+
+// Getter/Setter pour resetPasswordExpiresAt
+public function getResetPasswordExpiresAt(): ?\DateTimeImmutable
+{
+    return $this->resetPasswordExpiresAt;
+}
+
+public function setResetPasswordExpiresAt(?\DateTimeImmutable $resetPasswordExpiresAt): static
+{
+    $this->resetPasswordExpiresAt = $resetPasswordExpiresAt;
+    return $this;
+}
+
+// Méthode utilitaire : le token est-il encore valide ?
+ public function isResetPasswordTokenValid(): bool
+{
+    return $this->resetPasswordExpiresAt !== null 
+        && $this->resetPasswordExpiresAt > new \DateTimeImmutable();
+}
 
     public function addCommande(Commande $commande): static
     {
@@ -299,4 +369,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+public function getEmailVerificationToken(): ?string
+{
+    return $this->emailVerificationToken;
+}
+
+public function setEmailVerificationToken(?string $emailVerificationToken): static
+{
+    $this->emailVerificationToken = $emailVerificationToken;
+    return $this;
+}
+
 }

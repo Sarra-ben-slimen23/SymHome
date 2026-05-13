@@ -1,0 +1,72 @@
+{# templates/home/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}SymHome - Accueil{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4">Bienvenue sur SymHome</h1>
+            <p class="lead">Votre magasin de mobilier et décoration</p>
+            
+            {% if app.user %}
+                <div class="alert alert-success mt-4">
+                    Connecté en tant que <strong>{{ app.user.email }}</strong>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{ path('app_logout') }}" class="btn btn-danger">Se déconnecter</a>
+                </div>
+            {% else %}
+                <div class="mt-4">
+                    <a href="{{ path('app_login') }}" class="btn btn-primary me-2">Se connecter</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-success">S'inscrire</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <hr class="my-5">
+    
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Nos Catégories</h2>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title"> Séjour</h5>
+                            <p class="card-text">Canapés, tables basses, meubles TV</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">Chambre</h5>
+                            <p class="card-text">Lits, armoires, tables de chevet</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title"> Bureau</h5>
+                            <p class="card-text">Bureaux, chaises ergonomiques, étagères</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title"> Cuisine</h5>
+                            <p class="card-text">Table de repas, chaises, éléments de cuisine</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
