@@ -1,0 +1,43 @@
+<form method="post"
+      action="{{ path('admin_meuble_delete', {'id': meuble.id}) }}"
+      onsubmit="return confirm('Supprimer ce meuble ? Cette action est irréversible.');">
+
+    <input type="hidden"
+           name="_token"
+           value="{{ csrf_token('delete' ~ meuble.id) }}">
+
+    <button type="submit"
+            class="btn btn-danger w-100 btn-delete">
+
+        <i class="bi bi-trash me-2"></i>
+        Supprimer
+
+    </button>
+
+</form>
+
+<style>
+
+/* =========================
+   DELETE BUTTON CLEAN
+========================= */
+
+.btn-delete {
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 10px 14px;
+    transition: 0.2s ease;
+}
+
+/* hover */
+.btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(220, 53, 69, 0.25);
+}
+
+/* active click */
+.btn-delete:active {
+    transform: scale(0.98);
+}
+
+</style>

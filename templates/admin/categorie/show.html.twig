@@ -1,0 +1,251 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Détail Catégorie{% endblock %}
+{% block page_title %}Détail de la Catégorie{% endblock %}
+
+{% block body %}
+
+<style>
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.admin-card,
+.action-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* =========================
+   HEADER UNIFIED
+========================= */
+
+.card-header-gradient {
+    background: linear-gradient(135deg, #561530, #811844);
+    color: white;
+    padding: 18px 22px;
+}
+
+.card-header-gradient h5,
+.card-header-gradient h6 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+
+.info-table th {
+    width: 30%;
+    color: #561530;
+    font-weight: 700;
+}
+
+.info-table td {
+    vertical-align: middle;
+}
+
+/* =========================
+   BADGES SYSTEM
+========================= */
+
+.badge-category {
+    background: #9E1C60;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.badge-count {
+    background: #F5AD18;
+    color: black;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   TEXT BOXES
+========================= */
+
+.code-style {
+    background: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.desc-box {
+    background: #f8f9fa;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: #6c757d;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.btn-edit {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    border: none;
+    color: black;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px;
+    transition: 0.2s ease;
+}
+
+.btn-edit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(245, 173, 24, 0.25);
+}
+
+.btn-return {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+/* =========================
+   SPACING FIX
+========================= */
+
+.action-card .btn {
+    margin-bottom: 10px;
+}
+
+</style>
+
+<div class="row g-4">
+
+    <!-- LEFT -->
+    <div class="col-md-8">
+
+        <div class="card admin-card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="card-header-gradient">
+                <h5>
+                    <i class="bi bi-info-circle me-2"></i>
+                    Informations catégorie
+                </h5>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4">
+
+                <table class="table table-borderless info-table mb-0">
+
+                    <tbody>
+
+                        <tr>
+                            <th>ID</th>
+                            <td><strong>#{{ categorie.id }}</strong></td>
+                        </tr>
+
+                        <tr>
+                            <th>Nom</th>
+                            <td>
+                                <span class="badge-category">
+                                    {{ categorie.nom }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Slug</th>
+                            <td>
+                                <span class="code-style">
+                                    {{ categorie.slug }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Description</th>
+                            <td>
+
+                                {% if categorie.description %}
+                                    <div class="desc-box">
+                                        {{ categorie.description }}
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted">
+                                        Aucune description
+                                    </span>
+                                {% endif %}
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Meubles</th>
+                            <td>
+                                <span class="badge-count">
+                                    {{ categorie.meubles|length }}
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-4">
+
+        <div class="card action-card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="card-header-gradient">
+                <h6>
+                    <i class="bi bi-lightning me-2"></i>
+                    Actions
+                </h6>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4">
+
+                <a href="{{ path('admin_categorie_edit', {'id': categorie.id}) }}"
+                   class="btn btn-edit w-100">
+
+                    <i class="bi bi-pencil me-1"></i>
+                    Modifier
+
+                </a>
+
+                <a href="{{ path('admin_categorie_index') }}"
+                   class="btn btn-outline-secondary btn-return w-100">
+
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Retour
+
+                </a>
+
+                {{ include('admin/categorie/_delete_form.html.twig', {
+                    categorie: categorie
+                }) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

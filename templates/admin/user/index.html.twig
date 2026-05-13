@@ -1,0 +1,237 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des Utilisateurs{% endblock %}
+{% block page_title %}Liste des Clients{% endblock %}
+
+{% block body %}
+
+<style>
+    .users-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .users-header {
+        background: linear-gradient(135deg, #561530, #811844);
+        color: white;
+        padding: 20px;
+    }
+
+    .users-header h4 {
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .custom-table thead {
+        background-color: #fff4d6;
+    }
+
+    .custom-table thead th {
+        color: #561530;
+        font-weight: 700;
+        border-bottom: none;
+        padding: 16px;
+    }
+
+    .custom-table tbody tr {
+        transition: 0.3s;
+    }
+
+    .custom-table tbody tr:hover {
+        background-color: #fffaf0;
+    }
+
+    .custom-table td {
+        padding: 16px;
+        vertical-align: middle;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: #561530;
+    }
+
+    .badge-orders {
+        background-color: #F5AD18;
+        color: black;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 50px;
+    }
+
+    .badge-active {
+        background-color: #198754;
+        padding: 8px 14px;
+        border-radius: 50px;
+    }
+
+    .badge-blocked {
+        background-color: #dc3545;
+        padding: 8px 14px;
+        border-radius: 50px;
+    }
+
+    .btn-view {
+        border: 1px solid #9E1C60;
+        color: #9E1C60;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+        padding: 6px 14px;
+    }
+
+    .btn-view:hover {
+        background-color: #9E1C60;
+        color: white;
+    }
+
+    .empty-state {
+        padding: 50px 20px;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #9E1C60;
+    }
+
+    .empty-state p {
+        margin-top: 15px;
+        color: #6c757d;
+        font-weight: 500;
+    }
+</style>
+
+<div class="card users-card shadow-sm">
+
+    <!-- Header -->
+    <div class="users-header d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h4>
+                <i class="bi bi-people-fill me-2"></i>
+                Gestion des Utilisateurs
+            </h4>
+        </div>
+
+        <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+            {{ users|length }} utilisateur(s)
+        </span>
+    </div>
+
+    <!-- Table -->
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table custom-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Nom & Prénom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Commandes</th>
+                        <th>Statut</th>
+                        <th>Inscrit le</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for user in users %}
+
+                    <tr>
+
+                        <td>
+                            <div class="d-flex align-items-center">
+
+                                <div class="me-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                         style="width:45px;height:45px;background:#fff4d6;color:#561530;font-weight:700;">
+                                        {{ user.nom|first }}{{ user.prenom|first }}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="user-name">
+                                        {{ user.nom }} {{ user.prenom }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>{{ user.email }}</td>
+
+                        <td>
+                            {{ user.telephone|default('-') }}
+                        </td>
+
+                        <td>
+                            <span class="badge badge-orders">
+                                {{ user.commandes|length }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if user.isVerified %}
+                                <span class="badge badge-active">
+                                    Actif
+                                </span>
+                            {% else %}
+                                <span class="badge badge-blocked">
+                                    Bloqué
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ user.createdAt|date('d/m/Y') }}
+                        </td>
+
+                        <td class="text-end">
+
+                            <a href="{{ path('admin_user_show', {'id': user.id}) }}"
+                               class="btn btn-sm btn-view">
+
+                                <i class="bi bi-eye me-1"></i>
+                                Voir
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="7">
+
+                            <div class="empty-state text-center">
+
+                                <i class="bi bi-people"></i>
+
+                                <p>
+                                    Aucun utilisateur trouvé
+                                </p>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

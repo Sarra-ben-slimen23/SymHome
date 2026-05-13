@@ -1,0 +1,230 @@
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+<style>
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.form-section {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #f1f1f1;
+}
+
+/* =========================
+   LABELS
+========================= */
+
+.form-label {
+    font-weight: 600;
+    color: #561530;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e5e5e5;
+    transition: 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9E1C60;
+    box-shadow: 0 0 0 0.15rem rgba(158, 28, 96, 0.12);
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error-text {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+
+.image-preview {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    margin-top: 10px;
+}
+
+.image-preview img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+}
+
+/* =========================
+   BUTTONS (UNIFIED STYLE)
+========================= */
+
+.btn-save {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    border: none;
+    color: black;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: 0.2s ease;
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(245, 173, 24, 0.25);
+}
+
+.btn-cancel {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 10px 16px;
+}
+
+/* =========================
+   GRID SPACING FIX
+========================= */
+
+.form-grid {
+    gap: 20px;
+}
+
+</style>
+
+<div class="row form-grid">
+
+    <!-- LEFT -->
+    <div class="col-md-8">
+
+        <div class="form-section shadow-sm">
+
+            <!-- NOM -->
+            <div class="mb-3">
+                {{ form_label(form.nom, 'Nom du meuble') }}
+                {{ form_widget(form.nom, {
+                    attr: {
+                        class: 'form-control',
+                        placeholder: 'Ex: Canapé 3 places...'
+                    }
+                }) }}
+                <div class="error-text">{{ form_errors(form.nom) }}</div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+                {{ form_label(form.description, 'Description') }}
+                {{ form_widget(form.description, {
+                    attr: {
+                        class: 'form-control',
+                        rows: 4,
+                        placeholder: 'Description détaillée...'
+                    }
+                }) }}
+                <div class="error-text">{{ form_errors(form.description) }}</div>
+            </div>
+
+            <!-- PRIX + STOCK -->
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    {{ form_label(form.prix, 'Prix') }}
+                    {{ form_widget(form.prix, {
+                        attr: {
+                            class: 'form-control',
+                            min: '0',
+                            step: '0.01'
+                        }
+                    }) }}
+                    <div class="error-text">{{ form_errors(form.prix) }}</div>
+                </div>
+
+                <div class="col-md-6">
+                    {{ form_label(form.stock, 'Stock') }}
+                    {{ form_widget(form.stock, {
+                        attr: {
+                            class: 'form-control',
+                            min: '0'
+                        }
+                    }) }}
+                    <div class="error-text">{{ form_errors(form.stock) }}</div>
+                </div>
+
+            </div>
+
+            <!-- CATEGORIE -->
+            <div class="mt-3">
+                {{ form_label(form.categorie, 'Catégorie') }}
+                {{ form_widget(form.categorie, {
+                    attr: { class: 'form-select' }
+                }) }}
+                <div class="error-text">{{ form_errors(form.categorie) }}</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-4">
+
+        <div class="form-section shadow-sm">
+
+            <!-- IMAGE -->
+            <div>
+                {{ form_label(form.image, 'Image du meuble') }}
+
+                {{ form_widget(form.image, {
+                    attr: { class: 'form-control' }
+                }) }}
+
+                <div class="error-text">{{ form_errors(form.image) }}</div>
+
+                {% if form.vars.data.image %}
+
+                    <div class="image-preview">
+                        <img src="{{ asset(form.vars.data.image) }}" alt="image">
+                    </div>
+
+                    <small class="text-muted d-block mt-2">
+                        Image actuelle
+                    </small>
+
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="d-flex gap-2 mt-4">
+
+    <button type="submit" class="btn btn-save">
+        <i class="bi bi-check-circle me-1"></i>
+        {{ button_label|default('Enregistrer') }}
+    </button>
+
+    <a href="{{ path('admin_meuble_index') }}"
+       class="btn btn-outline-secondary btn-cancel">
+
+        <i class="bi bi-x-circle me-1"></i>
+        Annuler
+
+    </a>
+
+</div>
+
+{{ form_end(form) }}

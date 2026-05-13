@@ -16,6 +16,18 @@ class MeubleRepository extends ServiceEntityRepository
         parent::__construct($registry, Meuble::class);
     }
 
+    public function findBestSellingMeuble(): ?\App\Entity\Meuble 
+{
+    return $this->createQueryBuilder('m')
+        ->select('m, SUM(lc.quantite) AS HIDDEN total_qty')
+        ->leftJoin('m.ligneCommandes', 'lc')
+        ->groupBy('m.id')
+        ->orderBy('total_qty', 'DESC')
+        ->setMaxResults(1)
+        ->getQuery()
+        ->getOneOrNullResult();
+}
+
     //    /**
     //     * @return Meuble[] Returns an array of Meuble objects
     //     */

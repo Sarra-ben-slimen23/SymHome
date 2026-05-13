@@ -1,0 +1,317 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Profil Client{% endblock %}
+{% block page_title %}{{ user.nom }} {{ user.prenom }}{% endblock %}
+
+{% block body %}
+
+<style>
+
+    .profile-card,
+    .info-card,
+    .orders-card {
+        border: none;
+        border-radius: 22px;
+        overflow: hidden;
+    }
+
+    .gradient-header {
+        background: linear-gradient(135deg, #561530, #811844);
+        color: white;
+    }
+
+    .gold-header {
+        background: linear-gradient(135deg, #F5AD18, #ffca55);
+        color: black;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #fff4d6;
+        color: #561530;
+        font-size: 2rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .status-active {
+        background-color: #198754;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .status-blocked {
+        background-color: #dc3545;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .btn-block-user {
+        border-radius: 12px;
+        padding: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-unlock {
+        border: 1px solid #198754;
+        color: #198754;
+    }
+
+    .btn-unlock:hover {
+        background-color: #198754;
+        color: white;
+    }
+
+    .btn-lock {
+        border: 1px solid #9E1C60;
+        color: #9E1C60;
+    }
+
+    .btn-lock:hover {
+        background-color: #9E1C60;
+        color: white;
+    }
+
+    .info-label {
+        color: #561530;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .order-item {
+        transition: 0.3s;
+        border: none;
+        padding: 18px 20px;
+    }
+
+    .order-item:hover {
+        background-color: #fffaf0;
+    }
+
+    .order-number {
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .order-date {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .price-badge {
+        background-color: #F5AD18;
+        color: black;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 700;
+    }
+
+    .empty-orders {
+        padding: 40px;
+        text-align: center;
+        color: #6c757d;
+    }
+
+    .empty-orders i {
+        font-size: 3rem;
+        color: #9E1C60;
+        margin-bottom: 15px;
+    }
+
+</style>
+
+<div class="row">
+
+    <!-- Left Side -->
+    <div class="col-lg-4 mb-4">
+
+        <div class="card profile-card shadow-sm">
+
+            <div class="card-header gradient-header text-center py-4">
+
+                <div class="profile-avatar mb-3">
+                    {{ user.nom|first }}{{ user.prenom|first }}
+                </div>
+
+                <h4 class="fw-bold mb-1">
+                    {{ user.nom }} {{ user.prenom }}
+                </h4>
+
+                <p class="mb-0 opacity-75">
+                    Client SymHome
+                </p>
+
+            </div>
+
+            <div class="card-body text-center p-4">
+
+                {% if user.isVerified %}
+                    <span class="status-active">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Compte Actif
+                    </span>
+                {% else %}
+                    <span class="status-blocked">
+                        <i class="bi bi-x-circle-fill me-1"></i>
+                        Compte Bloqué
+                    </span>
+                {% endif %}
+
+                <hr class="my-4">
+
+                <form method="post"
+                      action="{{ path('admin_user_toggle_block', {'id': user.id}) }}">
+
+                    <input type="hidden"
+                           name="_token"
+                           value="{{ csrf_token('toggle_block_' ~ user.id) }}">
+
+                    <button type="submit"
+                            class="btn btn-block-user w-100 {% if user.isVerified %}btn-lock{% else %}btn-unlock{% endif %}">
+
+                        <i class="bi {% if user.isVerified %}bi-lock{% else %}bi-unlock{% endif %} me-1"></i>
+
+                        {{ user.isVerified ? 'Bloquer ce compte' : 'Débloquer ce compte' }}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="col-lg-8">
+
+        <!-- Informations -->
+        <div class="card info-card shadow-sm mb-4">
+
+            <div class="card-header gold-header py-3">
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-person-lines-fill me-2"></i>
+                    Informations Personnelles
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">
+                            {{ user.email }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="info-label">Téléphone</div>
+                        <div class="info-value">
+                            {{ user.telephone|default('Non renseigné') }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="info-label">Adresse</div>
+                        <div class="info-value">
+                            {{ user.adresse|default('Non renseignée') }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="info-label">Date de naissance</div>
+                        <div class="info-value">
+                            {{ user.dateNaissance ? user.dateNaissance|date('d/m/Y') : 'Non renseignée' }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Orders -->
+        <div class="card orders-card shadow-sm">
+
+            <div class="card-header gradient-header py-3 d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0 fw-bold">
+                    <i class="bi bi-cart-check me-2"></i>
+                    Historique des Commandes
+                </h5>
+
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                    {{ user.commandes|length }} commande(s)
+                </span>
+
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                {% for commande in user.commandes %}
+
+                    <a href="{{ path('admin_commande_show', {'id': commande.id}) }}"
+                       class="list-group-item order-item d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <div class="order-number">
+                                #{{ commande.numero }}
+                            </div>
+
+                            <div class="order-date">
+                                {{ commande.createdAt|date('d/m/Y') }}
+                            </div>
+
+                        </div>
+
+                        <span class="price-badge">
+                            {{ commande.total|number_format(3, ',', ' ') }} TND
+                        </span>
+
+                    </a>
+
+                {% else %}
+
+                    <div class="empty-orders">
+
+                        <i class="bi bi-cart-x"></i>
+
+                        <p class="mb-0">
+                            Aucune commande passée
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

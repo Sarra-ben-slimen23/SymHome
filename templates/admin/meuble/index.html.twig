@@ -1,0 +1,356 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des Meubles{% endblock %}
+{% block page_title %}Gestion des Meubles{% endblock %}
+
+{% block body %}
+
+<style>
+
+/* =========================
+   HEADER
+========================= */
+
+.page-title {
+    font-weight: 700;
+    color: #561530;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.btn-add {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    border: none;
+    color: black;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: 0.2s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 173, 24, 0.25);
+}
+
+/* =========================
+   FILTER CARD
+========================= */
+
+.filter-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.filter-header {
+    background: linear-gradient(135deg, #561530, #811844);
+    color: white;
+    padding: 16px 20px;
+}
+
+/* inputs */
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #9E1C60;
+    box-shadow: 0 0 0 0.15rem rgba(158, 28, 96, 0.15);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #fff4d6;
+}
+
+.table thead th {
+    color: #561530;
+    font-weight: 700;
+    border: none;
+}
+
+.table tbody tr:hover {
+    background-color: #fffaf0;
+}
+
+/* =========================
+   IMAGE
+========================= */
+
+.product-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge-category {
+    background: #9E1C60;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-stock-ok {
+    background: #198754;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 12px;
+}
+
+.badge-stock-low {
+    background: #F5AD18;
+    color: black;
+    border-radius: 20px;
+    padding: 6px 12px;
+}
+
+.badge-stock-out {
+    background: #dc3545;
+    color: white;
+    border-radius: 20px;
+    padding: 6px 12px;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-view {
+    border: 1px solid #0dcaf0;
+    color: #0dcaf0;
+}
+
+.btn-view:hover {
+    background: #0dcaf0;
+    color: white;
+}
+
+.btn-edit {
+    border: 1px solid #9E1C60;
+    color: #9E1C60;
+}
+
+.btn-edit:hover {
+    background: #9E1C60;
+    color: white;
+}
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty-state {
+    padding: 50px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #9E1C60;
+    margin-bottom: 10px;
+}
+
+</style>
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+
+    <div>
+        <h2 class="page-title mb-1">
+            <i class="bi bi-box me-2"></i>
+            Liste des Meubles
+        </h2>
+        <p class="text-muted mb-0">Gestion du catalogue produits</p>
+    </div>
+
+    <a href="{{ path('admin_meuble_new') }}" class="btn btn-add">
+        <i class="bi bi-plus-circle me-1"></i>
+        Ajouter
+    </a>
+
+</div>
+
+<!-- FILTER -->
+<div class="card filter-card shadow-sm mb-4">
+
+    <div class="filter-header">
+        <strong>
+            <i class="bi bi-funnel me-2"></i>
+            Filtres
+        </strong>
+    </div>
+
+    <div class="card-body">
+
+        <form method="get" class="row g-3">
+
+            <div class="col-md-6">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       value="{{ search }}"
+                       placeholder="Recherche...">
+            </div>
+
+            <div class="col-md-4">
+                <select name="categorie" class="form-select">
+                    <option value="">Toutes catégories</option>
+
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}"
+                            {{ categorieId == cat.id ? 'selected' }}>
+                            {{ cat.nom }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-primary" style="background:#9E1C60;border:none;">
+                    Filtrer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- TABLE -->
+<div class="card table-card shadow-sm">
+
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+
+        <strong>
+            Catalogue ({{ meubles|length }})
+        </strong>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle mb-0">
+
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for meuble in meubles %}
+
+                <tr>
+
+
+                    <td>
+                        {% if meuble.image %}
+                            <img src="{{ asset(meuble.image) }}" class="product-image">
+                        {% else %}
+                            <i class="bi bi-image text-muted"></i>
+                        {% endif %}
+                    </td>
+
+                    <td class="fw-semibold text-dark">
+                        {{ meuble.nom }}
+                    </td>
+
+                    <td>
+                        <span class="badge-category">
+                            {{ meuble.categorie.nom }}
+                        </span>
+                    </td>
+
+                    <td class="fw-bold text-success">
+                        {{ meuble.prix|number_format(3, ',', ' ') }} TND
+                    </td>
+
+                    <td>
+                        {% if meuble.stock > 10 %}
+                            <span class="badge-stock-ok">{{ meuble.stock }}</span>
+                        {% elseif meuble.stock > 0 %}
+                            <span class="badge-stock-low">{{ meuble.stock }}</span>
+                        {% else %}
+                            <span class="badge-stock-out">Rupture</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="text-end">
+
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <a href="{{ path('admin_meuble_show', {'id': meuble.id}) }}"
+                               class="action-btn btn-view">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{{ path('admin_meuble_edit', {'id': meuble.id}) }}"
+                               class="action-btn btn-edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <i class="bi bi-inbox"></i>
+                            <div>Aucun meuble trouvé</div>
+                        </div>
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

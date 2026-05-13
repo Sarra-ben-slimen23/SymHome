@@ -1,0 +1,264 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des Catégories{% endblock %}
+{% block page_title %}Gestion des Catégories{% endblock %}
+
+{% block body %}
+
+<style>
+
+/* =========================
+   BASE ADMIN UI SYSTEM
+========================= */
+
+.page-title {
+    font-weight: 700;
+    color: #561530;
+}
+
+/* =========================
+   BUTTON ADD
+========================= */
+
+.btn-add {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    border: none;
+    color: black;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: 0.2s ease;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(245, 173, 24, 0.25);
+}
+
+/* =========================
+   TABLE CARD
+========================= */
+
+.admin-table-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* HEADER */
+.table-header {
+    background: linear-gradient(135deg, #561530, #811844);
+    color: white;
+    padding: 18px 22px;
+}
+
+.table-header h5 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+
+.custom-table th {
+    background: #fff4d6;
+    color: #561530;
+    font-weight: 700;
+    border: none;
+}
+
+.custom-table td {
+    vertical-align: middle;
+    padding: 14px;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #fffaf0;
+}
+
+/* =========================
+   TEXT STYLE
+========================= */
+
+.cat-name {
+    font-weight: 700;
+    color: #561530;
+}
+
+.slug-code {
+    background: #f1f3f5;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.desc-empty {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.btn-action {
+    border-radius: 10px;
+    padding: 6px 10px;
+    transition: 0.2s ease;
+}
+
+/* VIEW */
+.btn-view {
+    border: 1px solid #9E1C60;
+    color: #9E1C60;
+}
+
+.btn-view:hover {
+    background: #9E1C60;
+    color: white;
+}
+
+/* EDIT */
+.btn-edit {
+    border: 1px solid #F5AD18;
+    color: #F5AD18;
+}
+
+.btn-edit:hover {
+    background: #F5AD18;
+    color: black;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 3.5rem;
+    color: #9E1C60;
+}
+
+</style>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="page-title mb-0">
+        Liste des catégories
+    </h2>
+
+    <a href="{{ path('admin_categorie_new') }}" class="btn btn-add">
+        <i class="bi bi-plus-circle me-2"></i>
+        Créer une catégorie
+    </a>
+
+</div>
+
+<!-- =========================
+     TABLE
+========================= -->
+
+<div class="card admin-table-card shadow-sm">
+
+    <div class="table-header">
+        <h5>
+            <i class="bi bi-folder2-open me-2"></i>
+            Catégories produits
+        </h5>
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table custom-table table-hover mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Slug</th>
+                        <th>Description</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for categorie in categories %}
+
+                    <tr>
+
+
+                        <td class="cat-name">
+                            {{ categorie.nom }}
+                        </td>
+
+                        <td>
+                            <span class="slug-code">
+                                {{ categorie.slug }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if categorie.description %}
+                                {{ categorie.description }}
+                            {% else %}
+                                <span class="desc-empty">
+                                    Aucune description
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="text-end">
+
+                            <div class="d-flex justify-content-end gap-2">
+
+                                <a href="{{ path('admin_categorie_show', {'id': categorie.id}) }}"
+                                   class="btn btn-action btn-view">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+
+                                <a href="{{ path('admin_categorie_edit', {'id': categorie.id}) }}"
+                                   class="btn btn-action btn-edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state text-center">
+                                <i class="bi bi-inbox d-block mb-3"></i>
+                                <div>Aucune catégorie trouvée</div>
+                            </div>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

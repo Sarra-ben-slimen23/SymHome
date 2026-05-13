@@ -1,0 +1,192 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Nouveau Meuble{% endblock %}
+{% block page_title %}Ajouter un Meuble{% endblock %}
+
+{% block body %}
+
+<style>
+
+/* =========================
+   CARDS SYSTEM
+========================= */
+
+.form-card,
+.info-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* =========================
+   FORM HEADER (UNIFIED)
+========================= */
+
+.form-header {
+    background: linear-gradient(135deg, #561530, #811844);
+    color: white;
+    padding: 18px 22px;
+}
+
+.form-header h5 {
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ICON */
+.icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* =========================
+   INFO CARD
+========================= */
+
+.info-header {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    color: #111;
+    padding: 16px 20px;
+}
+
+.info-header h6 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* TEXT */
+.info-text {
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+/* TIPS */
+.tips-box {
+    background: #fffaf0;
+    border-left: 4px solid #F5AD18;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.tips-box li {
+    margin-bottom: 6px;
+    color: #555;
+}
+
+/* ICON SIDE */
+.side-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff4d6;
+    color: #561530;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: auto;
+}
+
+/* BUTTON */
+.btn-return {
+    border-radius: 12px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+</style>
+
+<div class="row g-4">
+
+    <!-- FORM -->
+    <div class="col-lg-8">
+
+        <div class="card form-card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="form-header d-flex align-items-center gap-3">
+
+                <div class="icon-circle">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+                    <h5>Nouveau Meuble</h5>
+                    <small class="opacity-75">
+                        Ajouter un produit au catalogue
+                    </small>
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4">
+
+                {{ include('admin/meuble/_form.html.twig', {
+                    button_label: 'Créer'
+                }) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="col-lg-4">
+
+        <div class="card info-card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="info-header">
+                <h6>
+                    <i class="bi bi-info-circle me-2"></i>
+                    Conseils
+                </h6>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4 text-center">
+
+                <div class="side-icon mb-3">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <p class="info-text mb-3">
+                    Ajoutez un meuble avec des informations claires pour améliorer la visibilité dans la boutique.
+                </p>
+
+                <div class="tips-box text-start mb-4">
+
+                    <ul class="mb-0 ps-3">
+                        <li>Image claire et bien cadrée</li>
+                        <li>Formats : JPG, PNG, WEBP</li>
+                        <li>Taille max recommandée : 2 Mo</li>
+                        <li>Prix et stock doivent être vérifiés</li>
+                    </ul>
+
+                </div>
+
+                <a href="{{ path('admin_meuble_index') }}"
+                   class="btn btn-outline-secondary btn-return w-100">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

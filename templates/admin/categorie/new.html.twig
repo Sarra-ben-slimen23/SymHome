@@ -1,0 +1,166 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Nouvelle Catégorie{% endblock %}
+{% block page_title %}Nouvelle Catégorie{% endblock %}
+
+{% block body %}
+
+<style>
+
+/* =========================
+   MAIN CARDS
+========================= */
+
+.admin-card,
+.info-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* =========================
+   HEADER UNIFIED
+========================= */
+
+.card-header-gradient {
+    background: linear-gradient(135deg, #561530, #811844);
+    color: white;
+    padding: 18px 22px;
+}
+
+.card-header-gradient h5 {
+    margin: 0;
+    font-weight: 700;
+}
+
+/* =========================
+   BUTTON CREATE
+========================= */
+
+.btn-create {
+    background: linear-gradient(135deg, #F5AD18, #ffca55);
+    border: none;
+    color: black;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 14px;
+    transition: 0.2s ease;
+}
+
+.btn-create:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(245, 173, 24, 0.25);
+}
+
+/* =========================
+   INFO PANEL
+========================= */
+
+.info-title {
+    font-weight: 700;
+    color: #561530;
+    margin-bottom: 10px;
+}
+
+.info-text {
+    color: #6c757d;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* TIP BOX */
+.hint-box {
+    background: #fff4d6;
+    border-left: 4px solid #F5AD18;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* =========================
+   BUTTON RETURN
+========================= */
+
+.btn-return {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+</style>
+
+<div class="row g-4">
+
+    <!-- FORM -->
+    <div class="col-md-8">
+
+        <div class="card admin-card shadow-sm">
+
+            <!-- HEADER -->
+            <div class="card-header-gradient">
+                <h5>
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Créer une catégorie
+                </h5>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4">
+
+                {{ include('admin/categorie/_form.html.twig', {
+                    button_label: 'Créer'
+                }) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="col-md-4">
+
+        <div class="card info-card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h6 class="fw-bold mb-3 text-dark">
+                    Informations importantes
+                </h6>
+
+                <p class="info-text">
+                    Les catégories permettent d’organiser les meubles et d’améliorer la navigation dans la boutique.
+                </p>
+
+                <div class="hint-box mb-3">
+
+                    <strong>💡 Astuce</strong><br>
+                    Le slug est généré automatiquement à partir du nom.
+
+                </div>
+
+                <div class="hint-box mb-4">
+
+                    <strong>📌 Conseil</strong><br>
+                    Utilisez des noms courts et clairs.
+
+                </div>
+
+                <a href="{{ path('admin_categorie_index') }}"
+                   class="btn btn-outline-secondary btn-return w-100">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

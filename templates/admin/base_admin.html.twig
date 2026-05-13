@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin | SymHome{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #F5AD18;
+            --dark: #561530;
+            --dark2: #9E1C60;
+            --bg: #f6f7fb;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: Segoe UI, sans-serif;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: linear-gradient(180deg, var(--dark), var(--dark2));
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+            color: white;
+        }
+
+        .sidebar-brand {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .sidebar a.active {
+            background: var(--primary);
+            color: black;
+            font-weight: 600;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin-left: 260px;
+            padding: 25px;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ===== CONTENT WRAPPER ===== */
+        .content {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-brand mb-4">
+        <i class="bi bi-box-seam text-warning"></i> SymHome
+    </div>
+
+    {% set current = app.request.get('_route') %}
+
+    <a href="{{ path('admin_dashboard') }}" class="{{ current starts with 'admin_dashboard' ? 'active' }}">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+
+    <a href="{{ path('admin_meuble_index') }}" class="{{ current starts with 'admin_meuble' ? 'active' }}">
+        <i class="bi bi-house-door"></i> Meubles
+    </a>
+
+    <a href="{{ path('admin_categorie_index') }}" class="{{ current starts with 'admin_categorie' ? 'active' }}">
+        <i class="bi bi-folder"></i> Catégories
+    </a>
+
+    <a href="{{ path('admin_commande_index') }}" class="{{ current starts with 'admin_commande' ? 'active' }}">
+        <i class="bi bi-cart-check"></i> Commandes
+    </a>
+
+    <a href="{{ path('admin_user_index') }}" class="{{ current starts with 'admin_user' ? 'active' }}">
+        <i class="bi bi-people"></i> Utilisateurs
+    </a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">
+            {% block page_title %}Dashboard{% endblock %}
+        </h4>
+
+        <div>
+            <span class="me-3"><i class="bi bi-person-circle"></i> Admin</span>
+            <a href="#" class="btn btn-outline-danger btn-sm">
+                Déconnexion
+            </a>
+        </div>
+    </div>
+
+    <!-- FLASH -->
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : 'success' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <!-- CONTENT -->
+    <div class="content">
+        {% block body %}{% endblock %}
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+
+</body>
+</html>
