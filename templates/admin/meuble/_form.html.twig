@@ -54,6 +54,11 @@
    IMAGE PREVIEW
 ========================= */
 
+.image_view{
+    width:500px;  
+}
+
+
 .image-preview {
     border-radius: 12px;
     overflow: hidden;
@@ -63,7 +68,7 @@
 
 .image-preview img {
     width: 100%;
-    max-height: 180px;
+    max-height: 300px;
     object-fit: cover;
 }
 
@@ -178,10 +183,11 @@
     <!-- RIGHT -->
     <div class="col-md-4">
 
-        <div class="form-section shadow-sm">
+    <div class="image_view">
+    <div class="form-section shadow-sm">
 
             <!-- IMAGE -->
-            <div>
+            <div >
                 {{ form_label(form.image, 'Image du meuble') }}
 
                 {{ form_widget(form.image, {
@@ -203,6 +209,13 @@
                 {% endif %}
             </div>
 
+
+
+
+    </div>
+
+
+        
         </div>
 
     </div>

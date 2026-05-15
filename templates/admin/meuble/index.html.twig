@@ -112,22 +112,22 @@
 }
 
 .badge-stock-ok {
-    background: #198754;
-    color: white;
+    background: #A2CB8B;
+    color: black;
     border-radius: 20px;
     padding: 6px 12px;
 }
 
 .badge-stock-low {
-    background: #F5AD18;
+    background: #E8F5BD;
     color: black;
     border-radius: 20px;
     padding: 6px 12px;
 }
 
 .badge-stock-out {
-    background: #dc3545;
-    color: white;
+    background: #FF937E;
+    color: black;
     border-radius: 20px;
     padding: 6px 12px;
 }
@@ -146,22 +146,22 @@
 }
 
 .btn-view {
-    border: 1px solid #0dcaf0;
-    color: #0dcaf0;
-}
-
-.btn-view:hover {
-    background: #0dcaf0;
-    color: white;
-}
-
-.btn-edit {
     border: 1px solid #9E1C60;
     color: #9E1C60;
 }
 
-.btn-edit:hover {
+.btn-view:hover {
     background: #9E1C60;
+    color: white;
+}
+
+.btn-edit {
+    border: 1px solid #F5AD18;
+    color: #F5AD18;
+}
+
+.btn-edit:hover {
+    background: #F5AD18;
     color: white;
 }
 
@@ -298,7 +298,7 @@
                         </span>
                     </td>
 
-                    <td class="fw-bold text-success">
+                    <td class="fw-bold">
                         {{ meuble.prix|number_format(3, ',', ' ') }} TND
                     </td>
 

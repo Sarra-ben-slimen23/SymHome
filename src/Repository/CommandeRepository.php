@@ -16,6 +16,7 @@ class CommandeRepository extends ServiceEntityRepository
         parent::__construct($registry, Commande::class);
     }
 
+    
     public function getChiffreAffaires(): float 
 {
     return (float) ($this->createQueryBuilder('c')

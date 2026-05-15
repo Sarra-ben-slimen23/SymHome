@@ -8,7 +8,7 @@
 <style>
 
 /* =========================
-   BASE ADMIN UI SYSTEM
+   HEADER
 ========================= */
 
 .page-title {
@@ -17,7 +17,7 @@
 }
 
 /* =========================
-   BUTTON ADD
+   ADD BUTTON
 ========================= */
 
 .btn-add {
@@ -36,61 +36,67 @@
 }
 
 /* =========================
-   TABLE CARD
+   FILTER CARD
 ========================= */
 
-.admin-table-card {
+.filter-card {
     border: none;
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
 }
 
-/* HEADER */
-.table-header {
+.filter-header {
     background: linear-gradient(135deg, #561530, #811844);
     color: white;
-    padding: 18px 22px;
+    padding: 16px 20px;
 }
 
-.table-header h5 {
-    margin: 0;
-    font-weight: 700;
+/* INPUT */
+
+.form-control {
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    border-color: #9E1C60;
+    box-shadow: 0 0 0 0.15rem rgba(158, 28, 96, 0.15);
 }
 
 /* =========================
-   TABLE STYLE
+   TABLE CARD
 ========================= */
 
-.custom-table th {
-    background: #fff4d6;
+.table-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #fff4d6;
+}
+
+.table thead th {
     color: #561530;
     font-weight: 700;
     border: none;
 }
 
-.custom-table td {
-    vertical-align: middle;
-    padding: 14px;
-}
-
-.custom-table tbody tr:hover {
+.table tbody tr:hover {
     background-color: #fffaf0;
 }
 
 /* =========================
-   TEXT STYLE
+   BADGES / TAGS
 ========================= */
 
-.cat-name {
-    font-weight: 700;
-    color: #561530;
-}
-
-.slug-code {
+.slug-badge {
     background: #f1f3f5;
-    padding: 4px 10px;
-    border-radius: 8px;
+    color: #561530;
+    border-radius: 20px;
+    padding: 6px 12px;
     font-size: 0.85rem;
+    font-weight: 500;
 }
 
 .desc-empty {
@@ -99,16 +105,20 @@
 }
 
 /* =========================
-   ACTION BUTTONS
+   ACTIONS
 ========================= */
 
-.btn-action {
+.action-btn {
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     transition: 0.2s ease;
 }
 
-/* VIEW */
 .btn-view {
     border: 1px solid #9E1C60;
     color: #9E1C60;
@@ -119,7 +129,6 @@
     color: white;
 }
 
-/* EDIT */
 .btn-edit {
     border: 1px solid #F5AD18;
     color: #F5AD18;
@@ -127,7 +136,7 @@
 
 .btn-edit:hover {
     background: #F5AD18;
-    color: black;
+    color: white;
 }
 
 /* =========================
@@ -135,13 +144,15 @@
 ========================= */
 
 .empty-state {
-    padding: 60px 20px;
+    padding: 50px;
+    text-align: center;
     color: #6c757d;
 }
 
 .empty-state i {
-    font-size: 3.5rem;
+    font-size: 3rem;
     color: #9E1C60;
+    margin-bottom: 10px;
 }
 
 </style>
@@ -150,16 +161,67 @@
      HEADER
 ========================= -->
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
 
-    <h2 class="page-title mb-0">
-        Liste des catégories
-    </h2>
+    <div>
+        <h2 class="page-title mb-1">
+            <i class="bi bi-folder2-open me-2"></i>
+            Liste des catégories
+        </h2>
+
+        <p class="text-muted mb-0">
+            Gestion du catalogue catégories
+        </p>
+    </div>
 
     <a href="{{ path('admin_categorie_new') }}" class="btn btn-add">
-        <i class="bi bi-plus-circle me-2"></i>
-        Créer une catégorie
+        <i class="bi bi-plus-circle me-1"></i>
+        Ajouter
     </a>
+
+</div>
+
+<!-- =========================
+     SEARCH BAR
+========================= -->
+
+<div class="card filter-card shadow-sm mb-4">
+
+    <div class="filter-header">
+        <strong>
+            <i class="bi bi-search me-2"></i>
+            Recherche
+        </strong>
+    </div>
+
+    <div class="card-body">
+
+        <form method="get" class="row g-3">
+
+            <div class="col-md-10">
+
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Rechercher une catégorie..."
+                       value="{{ search }}">
+
+            </div>
+
+            <div class="col-md-2 d-grid">
+
+                <button class="btn btn-primary"
+                        style="background:#9E1C60;border:none;">
+
+                    Rechercher
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 
@@ -167,95 +229,93 @@
      TABLE
 ========================= -->
 
-<div class="card admin-table-card shadow-sm">
+<div class="card table-card shadow-sm">
 
-    <div class="table-header">
-        <h5>
-            <i class="bi bi-folder2-open me-2"></i>
-            Catégories produits
-        </h5>
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+
+        <strong>
+            Total ({{ categories|length }})
+        </strong>
+
     </div>
 
-    <div class="card-body p-0">
+    <div class="table-responsive">
 
-        <div class="table-responsive">
+        <table class="table align-middle mb-0">
 
-            <table class="table custom-table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
 
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th>Slug</th>
-                        <th>Description</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
+            <tbody>
 
-                <tbody>
+            {% for categorie in categories %}
 
-                {% for categorie in categories %}
+                <tr>
 
-                    <tr>
+                    <td class="fw-semibold text-dark">
+                        {{ categorie.nom }}
+                    </td>
 
+                    <td>
 
-                        <td class="cat-name">
-                            {{ categorie.nom }}
-                        </td>
-
-                        <td>
-                            <span class="slug-code">
-                                {{ categorie.slug }}
+                        {% if categorie.description %}
+                            {{ categorie.description }}
+                        {% else %}
+                            <span class="desc-empty">
+                                Aucune description
                             </span>
-                        </td>
+                        {% endif %}
 
-                        <td>
-                            {% if categorie.description %}
-                                {{ categorie.description }}
-                            {% else %}
-                                <span class="desc-empty">
-                                    Aucune description
-                                </span>
-                            {% endif %}
-                        </td>
+                    </td>
 
-                        <td class="text-end">
+                    <td class="text-end">
 
-                            <div class="d-flex justify-content-end gap-2">
+                        <div class="d-flex justify-content-end gap-2">
 
-                                <a href="{{ path('admin_categorie_show', {'id': categorie.id}) }}"
-                                   class="btn btn-action btn-view">
-                                    <i class="bi bi-eye"></i>
-                                </a>
+                            <a href="{{ path('admin_categorie_show', {'id': categorie.id}) }}"
+                               class="action-btn btn-view">
+                                <i class="bi bi-eye"></i>
+                            </a>
 
-                                <a href="{{ path('admin_categorie_edit', {'id': categorie.id}) }}"
-                                   class="btn btn-action btn-edit">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
+                            <a href="{{ path('admin_categorie_edit', {'id': categorie.id}) }}"
+                               class="action-btn btn-edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
 
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="4">
+
+                        <div class="empty-state">
+
+                            <i class="bi bi-inbox"></i>
+
+                            <div>
+                                Aucune catégorie trouvée
                             </div>
 
-                        </td>
+                        </div>
 
-                    </tr>
+                    </td>
+                </tr>
 
-                {% else %}
+            {% endfor %}
 
-                    <tr>
-                        <td colspan="5">
-                            <div class="empty-state text-center">
-                                <i class="bi bi-inbox d-block mb-3"></i>
-                                <div>Aucune catégorie trouvée</div>
-                            </div>
-                        </td>
-                    </tr>
+            </tbody>
 
-                {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
+        </table>
 
     </div>
 

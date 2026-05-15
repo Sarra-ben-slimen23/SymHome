@@ -9,16 +9,23 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin', name: 'admin_')]
+#[IsGranted('ROLE_ADMIN')]
 class AdminUserController extends AbstractController
 {
-    // TODO: #[IsGranted('ROLE_ADMIN')]
     #[Route('/user', name: 'user_index', methods: ['GET'])]
-    public function index(UserRepository $userRepository): Response
+    public function index(Request $request, UserRepository $userRepository): Response
     {
-        $users = $userRepository->findBy([], ['createdAt' => 'DESC']);
-        return $this->render('admin/user/index.html.twig', ['users' => $users]);
+        $search = $request->query->get('search');
+
+        $users = $userRepository->searchByNameEmailPhone($search);
+
+        return $this->render('admin/user/index.html.twig', [
+            'users' => $users,
+            'search' => $search
+        ]);
     }
 
     // TODO: #[IsGranted('ROLE_ADMIN')]

@@ -9,11 +9,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/admin', name: 'admin_')]
+#[IsGranted('ROLE_ADMIN')]
 class AdminCommandeController extends AbstractController
 {
-    // TODO: #[IsGranted('ROLE_ADMIN')]
     #[Route('/commande', name: 'commande_index', methods: ['GET'])]
     public function index(CommandeRepository $commandeRepository): Response
     {

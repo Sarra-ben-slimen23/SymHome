@@ -10,9 +10,15 @@ use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface; // ✅ Import requis
 
 class AppFixtures extends Fixture
 {
+    // ✅ Injection du service de hachage via le constructeur
+    public function __construct(
+        private readonly UserPasswordHasherInterface $passwordHasher
+    ) {}
+
     public function load(ObjectManager $manager): void
     {
         $faker = Factory::create('fr_FR');
@@ -33,17 +39,38 @@ class AppFixtures extends Fixture
         }
 
         // 2. Utilisateurs
+        // ✅ CRÉATION DU COMPTE ADMIN AVEC MOT DE PASSE HASHÉ
         $admin = new User();
-        $admin->setEmail('admin@symhome.tn')->setPassword('$2y$13$e/9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5J')->setRoles(['ROLE_ADMIN'])
-              ->setNom('Admin')->setPrenom('SymHome')->setIsVerified(true)->setCreatedAt(new \DateTimeImmutable('-1 year'));
+        $admin->setEmail('admin1@symhome.tn')
+              ->setNom('Admin')
+              ->setPrenom('SymHome')
+              ->setTelephone('+216 22 333 444')
+              ->setAdresse('123 Avenue SymHome, Tunis')
+              ->setRoles(['ROLE_ADMIN']) // ✅ Rôle administrateur
+              ->setIsVerified(true)       // ✅ Compte actif
+              ->setCreatedAt(new \DateTimeImmutable('-1 year'));
+        
+        // 🔐 Hachage sécurisé du mot de passe "admin123"
+        $plainPassword = 'admin123';
+        $hashedPassword = $this->passwordHasher->hashPassword($admin, $plainPassword);
+        $admin->setPassword($hashedPassword);
+        
         $manager->persist($admin);
+        $this->addReference('admin_user', $admin); // Référence pour d'autres fixtures si besoin
 
+        // Clients standards
         $users = [];
         for ($i = 1; $i <= 8; $i++) {
             $user = new User();
-            $user->setEmail('client'.$i.'@symhome.tn')->setPassword('$2y$13$e/9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5Jz9v5J')
-                 ->setNom($faker->lastName())->setPrenom($faker->firstName())
-                 ->setTelephone($faker->phoneNumber())->setIsVerified($i !== 3) // Client 3 bloqué
+            $plainPasswordClient = 'client123';
+            $hashedPasswordClient = $this->passwordHasher->hashPassword($user, $plainPasswordClient);
+            
+            $user->setEmail('client'.$i.'@symhome.tn')
+                 ->setPassword($hashedPasswordClient)
+                 ->setNom($faker->lastName())
+                 ->setPrenom($faker->firstName())
+                 ->setTelephone($faker->phoneNumber())
+                 ->setIsVerified($i !== 3) // Client 3 bloqué pour test modération
                  ->setCreatedAt(new \DateTimeImmutable('-'.rand(1, 12).' months'));
             $manager->persist($user);
             $users[] = $user;
@@ -98,6 +125,5 @@ class AppFixtures extends Fixture
         }
 
         $manager->flush();
-        $this->addReference('admin', $admin);
     }
 }

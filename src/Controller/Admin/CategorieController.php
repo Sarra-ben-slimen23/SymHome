@@ -10,16 +10,43 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[Route('/admin', name: 'admin_')]
+#[IsGranted('ROLE_ADMIN')]
 final class CategorieController extends AbstractController
 {
     #[Route('/categorie', name: 'categorie_index', methods: ['GET'])]
-    public function index(CategorieRepository $categorieRepository): Response
+    public function index(
+        Request $request,
+        CategorieRepository $categorieRepository
+    ): Response
     {
+        // récupération du texte recherché
+        $search = $request->query->get('search');
+
+        // si recherche existe
+        if ($search) {
+
+            $categories = $categorieRepository
+                ->createQueryBuilder('c')
+                ->where('c.nom LIKE :search')
+                ->setParameter('search', '%' . $search . '%')
+                ->orderBy('c.id', 'DESC')
+                ->getQuery()
+                ->getResult();
+
+        } else {
+
+            // sinon afficher tout
+            $categories = $categorieRepository->findBy([], ['id' => 'DESC']);
+
+        }
+
         return $this->render('admin/categorie/index.html.twig', [
-            'categories' => $categorieRepository->findAll(),
+            'categories' => $categories,
+            'search' => $search,
         ]);
     }
 

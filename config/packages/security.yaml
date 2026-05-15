@@ -1,4 +1,3 @@
-# config/packages/security.yaml
 security:
     password_hashers:
         App\Entity\User:
@@ -14,28 +13,35 @@ security:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
+
         main:
             lazy: true
             provider: app_user_provider
             user_checker: App\Security\VerifiedUserChecker
+            
             form_login:
-                login_path: app_login
-                check_path: app_login
-                default_target_path: app_home
-                username_parameter: email
-                password_parameter: password
-                enable_csrf: true
+                login_path: app_login              # Route du formulaire de login
+                check_path: app_login              # Route qui traite la soumission
+                enable_csrf: true                  # Protection CSRF activée
+                
+                username_parameter: email          # Champ email dans le formulaire
+                password_parameter: password       # Champ password dans le formulaire
+                
+                # 🔥 REDIRECTION PAR RÔLE via handler personnalisé
+                # default_target_path: app_home    # ← SUPPRIMÉ ou COMMENTÉ
+                success_handler: App\Security\LoginSuccessHandler  # ← AJOUTÉ
+                
             logout:
-                path: app_logout
-                target: app_login
-                # where to redirect after logout
-                # target: app_any_route
+                path: app_logout                   # Route pour se déconnecter
+                target: app_login                  # Redirection après logout
+                
             remember_me:
-                secret: '%kernel.secret%'
-                lifetime: 604800
+                secret: '%kernel.secret%'          # Clé secrète pour "Se souvenir de moi"
+                lifetime: 604800                   # Durée : 7 jours en secondes
 
+    # 🛡️ Contrôle d'accès par chemin (règles évaluées dans l'ordre)
     access_control:
-     # 1.Routes publiques
+        # 1. Routes publiques (aucune authentification requise)
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/register$, roles: PUBLIC_ACCESS }
         - { path: ^/forgot-password$, roles: PUBLIC_ACCESS }
@@ -43,10 +49,10 @@ security:
         - { path: ^/reset-password/, roles: PUBLIC_ACCESS }
         - { path: ^/$, roles: PUBLIC_ACCESS }
 
-         # 2.Routes pour utilisateurs connectés (ROLE_USER)
+        # 2. Routes protégées pour utilisateurs connectés (ROLE_USER minimum)
         - { path: ^/profile$, roles: ROLE_USER }
         - { path: ^/panier$, roles: ROLE_USER }
         - { path: ^/commande$, roles: ROLE_USER }
 
-         # 3.Routes ADMIN uniquement (TOUT ce qui commence par /admin)
+        # 3. Routes ADMIN uniquement (tout ce qui commence par /admin)
         - { path: ^/admin, roles: ROLE_ADMIN }
