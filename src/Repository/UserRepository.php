@@ -33,6 +33,24 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
+
+    public function searchByNameEmailPhone(?string $search)
+{
+    $qb = $this->createQueryBuilder('u')
+        ->orderBy('u.createdAt', 'DESC');
+
+    if ($search) {
+        $qb->andWhere('
+            u.nom LIKE :search
+            OR u.prenom LIKE :search
+            OR u.email LIKE :search
+            OR u.telephone LIKE :search
+        ')
+        ->setParameter('search', '%' . $search . '%');
+    }
+
+    return $qb->getQuery()->getResult();
+}
     //    /**
     //     * @return User[] Returns an array of User objects
     //     */

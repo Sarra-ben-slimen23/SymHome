@@ -1,0 +1,101 @@
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+<style>
+
+    .form-label {
+        font-weight: 600;
+        color: #561530;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px 12px;
+        border: 1px solid #e5e5e5;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #9E1C60;
+        box-shadow: 0 0 0 0.15rem rgba(158, 28, 96, 0.15);
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #F5AD18, #ffca55);
+        border: none;
+        color: black;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 10px 16px;
+        transition: 0.3s;
+    }
+
+
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(245,173,24,0.3);
+    }
+
+    .btn-cancel {
+        border-radius: 12px;
+        font-weight: 600;
+    }
+
+    .field-box {
+        margin-bottom: 18px;
+    }
+
+</style>
+
+<div class="field-box">
+
+    {{ form_label(form.nom, 'Nom de la catégorie') }}
+
+    {{ form_widget(form.nom, {
+        'attr': {
+            'class': 'form-control',
+            'placeholder': 'Ex: Salon, Chambre...'
+        }
+    }) }}
+
+    {{ form_errors(form.nom) }}
+
+</div>
+
+<div class="field-box">
+
+    {{ form_label(form.description, 'Description') }}
+
+    {{ form_widget(form.description, {
+        'attr': {
+            'class': 'form-control',
+            'rows': 3,
+            'placeholder': 'Description de la catégorie...'
+        }
+    }) }}
+
+    {{ form_errors(form.description) }}
+
+</div>
+
+<div class="d-flex gap-2 mt-3">
+
+    <button type="submit" class="btn btn-save">
+
+        <i class="bi bi-check-circle me-1"></i>
+
+        {{ button_label|default('Enregistrer') }}
+
+    </button>
+
+    <a href="{{ path('admin_categorie_index') }}"
+       class="btn btn-outline-secondary btn-cancel">
+
+        <i class="bi bi-x-circle me-1"></i>
+        Annuler
+
+    </a>
+
+</div>
+
+{{ form_end(form) }}

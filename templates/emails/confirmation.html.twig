@@ -1,42 +1,181 @@
 {# templates/emails/confirmation.html.twig #}
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de compte — SymHome</title>
+    <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        .header { background: #0d6efd; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-        .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }
-        .btn { display: inline-block; background: #0d6efd; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; margin: 20px 0; }
-        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #666; }
+        /* Reset & base */
+        body, table, td, div, p, a {
+            margin: 0; padding: 0;
+            font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+        table { border-collapse: collapse !important; }
+        body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; background: #f7f3f0; }
+
+        /* Brand colors */
+        :root {
+            --gold: #F5AD18;
+            --rose: #9E1C60;
+            --deep: #811844;
+            --deeper: #561530;
+        }
+
+        /* Button hover for clients that support it */
+        .btn:hover {
+            background: #561530 !important;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 600px) {
+            .container { width: 100% !important; max-width: 100% !important; }
+            .content { padding: 24px 20px !important; }
+            .header { padding: 24px 20px !important; }
+            .btn { width: 100% !important; box-sizing: border-box; }
+        }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="header">
-            <h2> SymHome</h2>
-        </div>
-        <div class="content">
-            <p>Bonjour {{ user.prenom }} {{ user.nom }},</p>
-            <p>Merci pour votre inscription sur <strong>SymHome</strong> !</p>
-            <p>Pour activer votre compte et commencer à découvrir nos meubles, veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous :</p>
-            
-            <p style="text-align: center;">
-                <a href="{{ verificationUrl }}" class="btn"> Confirmer mon email</a>
-            </p>
-            
-            <p><small>Si le bouton ne fonctionne pas, copiez-collez ce lien dans votre navigateur :</small><br>
-            <code style="background: #e9ecef; padding: 5px; border-radius: 3px; word-break: break-all;">{{ verificationUrl }}</code></p>
-            
-            <p>Ce lien expire dans 24 heures pour des raisons de sécurité.</p>
-            
-            <p>À très vite sur SymHome ! </p>
-        </div>
-        <div class="footer">
-            <p>Cet email a été envoyé automatiquement. Merci de ne pas y répondre.</p>
-            <p>&copy; 2026 SymHome - Vente de mobilier et décoration</p>
-        </div>
+<body style="margin:0;padding:0;background:#f7f3f0;">
+
+    <!-- Preheader text (hidden preview) -->
+    <div style="display:none;font-size:1px;color:#f7f3f0;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+        Confirmez votre email pour activer votre compte SymHome et découvrir nos collections exclusives.
     </div>
+
+    <center style="width:100%;background:#f7f3f0;">
+        <table class="container" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background:#ffffff;">
+            
+            <!-- Header -->
+            <tr>
+                <td class="header" style="background:linear-gradient(135deg, #9E1C60 0%, #811844 55%, #561530 100%);padding:28px 32px;text-align:center;">
+                    <!-- Brand logo -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                            <td style="text-align:center;">
+                                <a href="{{ url('app_home') }}" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
+                                    <!-- Logo icon -->
+                                    <span style="display:inline-block;width:36px;height:36px;background:#F5AD18;border-radius:8px;text-align:center;line-height:36px;">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle;">
+                                            <path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/>
+                                        </svg>
+                                    </span>
+                                    <!-- Brand name -->
+                                    <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#ffffff;letter-spacing:0.04em;text-decoration:none;">SymHome</span>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+            <!-- Gold accent line -->
+            <tr>
+                <td style="height:4px;background:linear-gradient(90deg, transparent, #F5AD18 30%, #F5AD18 70%, transparent);font-size:0;line-height:0;">&nbsp;</td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+                <td class="content" style="padding:36px 40px;background:#ffffff;">
+                    
+                    <!-- Welcome -->
+                    <p style="font-size:16px;color:#561530;margin:0 0 16px 0;">
+                        Bonjour <strong style="color:#811844;">{{ user.prenom }} {{ user.nom }}</strong>,
+                    </p>
+                    
+                    <p style="font-size:15px;color:#333333;line-height:1.7;margin:0 0 20px 0;">
+                        Merci pour votre inscription sur <strong style="color:#9E1C60;">SymHome</strong> ! 🎉
+                    </p>
+                    
+                    <p style="font-size:15px;color:#333333;line-height:1.7;margin:0 0 28px 0;">
+                        Pour activer votre compte et commencer à découvrir nos collections exclusives de mobilier et de décoration, veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous :
+                    </p>
+
+                    <!-- CTA Button -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                            <td align="center" style="padding:8px 0 24px 0;">
+                                <table cellpadding="0" cellspacing="0" border="0">
+                                    <tr>
+                                        <td style="border-radius:10px;background:#811844;">
+                                            <a href="{{ verificationUrl }}" class="btn" style="display:inline-block;padding:14px 32px;font-family:'DM Sans',Arial,sans-serif;font-size:15px;font-weight:500;color:#ffffff;text-decoration:none;border-radius:10px;background:#811844;letter-spacing:0.03em;">
+                                                Confirmer mon email
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Fallback link -->
+                    <p style="font-size:13px;color:#666666;line-height:1.6;margin:0 0 8px 0;text-align:center;">
+                        <small>Si le bouton ne fonctionne pas, copiez-collez ce lien :</small>
+                    </p>
+                    <p style="font-size:12px;color:#999999;line-height:1.5;margin:0 0 24px 0;text-align:center;word-break:break-all;">
+                        <a href="{{ verificationUrl }}" style="color:#9E1C60;text-decoration:none;">{{ verificationUrl }}</a>
+                    </p>
+
+                    <!-- Security note -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff8ee;border-left:4px solid #F5AD18;border-radius:0 8px 8px 0;margin-bottom:24px;">
+                        <tr>
+                            <td style="padding:12px 16px;">
+                                <p style="font-size:13px;color:#7a5500;line-height:1.6;margin:0;">
+                                    🔒 Ce lien de confirmation est valable <strong>24 heures</strong> pour des raisons de sécurité.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- Closing -->
+                    <p style="font-size:15px;color:#333333;line-height:1.7;margin:0 0 8px 0;">
+                        À très vite sur <strong style="color:#9E1C60;">SymHome</strong> !
+                    </p>
+                    <p style="font-size:14px;color:#666666;margin:0;">
+                        L'équipe SymHome ✨
+                    </p>
+
+                </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+                <td style="background:#fafafa;padding:24px 32px;text-align:center;border-top:1px solid #e0e0e0;">
+                    <p style="font-size:12px;color:#999999;line-height:1.6;margin:0 0 8px 0;">
+                        Cet email a été envoyé automatiquement. Merci de ne pas y répondre.
+                    </p>
+                    <p style="font-size:12px;color:#999999;line-height:1.6;margin:0;">
+                        &copy; 2026 <span style="color:#811844;">SymHome</span> — Mobilier &amp; Décoration<br>
+                        <a href="{{ url('app_home') }}" style="color:#9E1C60;text-decoration:none;">symhome.fr</a>
+                    </p>
+                    
+                    <!-- Social links placeholder -->
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;">
+                        <tr>
+                            <td align="center">
+                                <a href="#" style="display:inline-block;width:28px;height:28px;margin:0 6px;background:#9E1C60;border-radius:50%;text-decoration:none;color:#ffffff;font-size:14px;line-height:28px;">f</a>
+                                <a href="#" style="display:inline-block;width:28px;height:28px;margin:0 6px;background:#9E1C60;border-radius:50%;text-decoration:none;color:#ffffff;font-size:14px;line-height:28px;">in</a>
+                                <a href="#" style="display:inline-block;width:28px;height:28px;margin:0 6px;background:#9E1C60;border-radius:50%;text-decoration:none;color:#ffffff;font-size:14px;line-height:28px;">ig</a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+
+        </table>
+    </center>
+
 </body>
 </html>

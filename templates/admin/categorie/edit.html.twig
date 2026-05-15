@@ -1,0 +1,125 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Modifier Catégorie{% endblock %}
+{% block page_title %}Modifier Catégorie{% endblock %}
+
+{% block body %}
+
+<style>
+
+    .admin-card {
+        border: none;
+        border-radius: 22px;
+        overflow: hidden;
+    }
+
+    .card-header-gradient {
+        background: linear-gradient(135deg, #F5AD18, #ffca55);
+        color: black;
+        padding: 18px 22px;
+        font-weight: 700;
+    }
+
+    .action-card {
+        border: none;
+        border-radius: 22px;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #F5AD18, #ffca55);
+        border: none;
+        color: black;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 10px 14px;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(245,173,24,0.3);
+    }
+
+    .btn-return {
+        border-radius: 12px;
+        font-weight: 600;
+    }
+
+    .btn-danger-soft {
+        border-radius: 12px;
+    }
+
+    .hint-box {
+        background: #f8f9fa;
+        border-left: 4px solid #9E1C60;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+</style>
+
+<div class="row g-4">
+
+    <!-- FORM -->
+    <div class="col-md-8">
+
+        <div class="card admin-card shadow-sm">
+
+            <div class="card-header-gradient">
+
+                <i class="bi bi-pencil me-2"></i>
+                Modifier la catégorie
+
+            </div>
+
+            <div class="card-body p-4">
+
+                {{ include('admin/categorie/_form.html.twig', {
+                    'button_label': 'Mettre à jour'
+                }) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="col-md-4">
+
+        <div class="card action-card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <div class="hint-box mb-3">
+
+                    ⚠️ Attention : Modifier une catégorie peut impacter
+                    les meubles associés.
+
+                </div>
+
+                <a href="{{ path('admin_categorie_index') }}"
+                   class="btn btn-outline-secondary btn-return w-100 mb-3">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour
+
+                </a>
+
+
+
+                {{ include('admin/categorie/_delete_form.html.twig', {
+                    'categorie': categorie
+                }) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+<style>
+
+    .btn-delete {
+        background: linear-gradient(135deg, #811844, #561530);
+        border: none;
+        color: white;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 10px 14px;
+        transition: 0.3s;
+        width: 100%;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(129, 24, 68, 0.35);
+        color: white;
+    }
+
+
+
+    .danger-box {
+        background: #fff5f7;
+        border-left: 4px solid #811844;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        color: #561530;
+        margin-bottom: 12px;
+    }
+
+</style>
+
+<form method="post"
+      action="{{ path('admin_categorie_delete', {'id': categorie.id}) }}"
+      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ? Cette action est irréversible.');">
+
+    <input type="hidden"
+           name="_token"
+           value="{{ csrf_token('delete' ~ categorie.id) }}">
+
+    <div class="danger-box">
+
+        ⚠️ <strong>Attention :</strong><br>
+
+        La suppression est définitive et peut affecter les meubles liés.
+
+    </div>
+
+    <button type="submit" class="btn btn-delete">
+
+        <i class="bi bi-trash me-1"></i>
+        Supprimer
+
+    </button>
+
+</form>
