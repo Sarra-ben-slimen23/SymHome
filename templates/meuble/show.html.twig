@@ -1,0 +1,295 @@
+{# templates/meuble/show.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ meuble.nom }} - SymHome{% endblock %}
+
+{% block stylesheets %}
+<style>
+    :root {
+        --primary: #F5AD18;
+        --dark: #561530;
+        --dark2: #9E1C60;
+        --bg: #f6f7fb;
+    }
+
+    .product-detail-container {
+        padding: 40px 0;
+    }
+
+    .breadcrumb-custom {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .breadcrumb-custom a {
+        color: var(--dark2);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-custom a:hover {
+        text-decoration: underline;
+    }
+
+    .product-card-detail {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    }
+
+    .product-image-wrapper {
+        background: #f8f8f8;
+        min-height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .product-image-wrapper img {
+        max-width: 100%;
+        max-height: 400px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .product-info {
+        padding: 40px;
+    }
+
+    .product-category-badge {
+        display: inline-block;
+        background: var(--dark);
+        color: white;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .product-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .product-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 25px;
+    }
+
+    .product-description {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        font-size: 1.05rem;
+    }
+
+    .stock-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .stock-available {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .stock-low {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .stock-out {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-back {
+        background: transparent;
+        border: 2px solid var(--dark);
+        color: var(--dark);
+        padding: 14px 30px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-back:hover {
+        background: var(--dark);
+        color: white;
+    }
+
+    .btn-add-cart {
+        background: var(--primary);
+        border: none;
+        color: var(--dark);
+        padding: 14px 40px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.1rem;
+    }
+
+    .btn-add-cart:hover:not(:disabled) {
+        background: var(--dark);
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(86, 21, 48, 0.3);
+    }
+
+    .btn-add-cart:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .product-title {
+            font-size: 1.8rem;
+        }
+        .product-price {
+            font-size: 1.5rem;
+        }
+        .product-info {
+            padding: 25px;
+        }
+        .action-buttons {
+            flex-direction: column;
+        }
+        .btn-back, .btn-add-cart {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container product-detail-container">
+    
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-custom">
+        <a href="{{ path('app_home') }}">
+            <i class="bi bi-house"></i> Accueil
+        </a>
+        <span class="mx-2 text-muted">/</span>
+        <a href="{{ path('app_meuble_index') }}">
+            <i class="bi bi-grid"></i> Meubles
+        </a>
+        <span class="mx-2 text-muted">/</span>
+        <span class="text-muted">{{ meuble.nom }}</span>
+    </nav>
+
+    <!-- Product Detail Card -->
+    <div class="product-card-detail">
+        <div class="row g-0">
+            
+            <!-- Image Column -->
+            <div class="col-md-6">
+                <div class="product-image-wrapper">
+                    {% set imagePath = meuble.image ? (meuble.image starts with 'uploads/' ? meuble.image : 'uploads/meubles/' ~ meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                    <img 
+                        src="{{ asset(imagePath) }}"
+                        alt="{{ meuble.nom }}"
+                    >
+                </div>
+            </div>
+
+            <!-- Info Column -->
+            <div class="col-md-6">
+                <div class="product-info">
+                    
+                    <span class="product-category-badge">
+                        <i class="bi bi-folder"></i> {{ meuble.categorie.nom }}
+                    </span>
+
+                    <h1 class="product-title">{{ meuble.nom }}</h1>
+
+                    <div class="product-price">
+                        {{ meuble.prix|number_format(2, ',', ' ') }} TND
+                    </div>
+
+                    <div class="product-description">
+                        {{ meuble.description|default('Aucune description disponible.')|nl2br }}
+                    </div>
+
+                    <!-- Stock Status -->
+                    {% if meuble.stock > 10 %}
+                        <div class="stock-info stock-available">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>En stock ({{ meuble.stock }} disponibles)</span>
+                        </div>
+                    {% elseif meuble.stock > 0 %}
+                        <div class="stock-info stock-low">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <span>Stock limité ({{ meuble.stock }} restants)</span>
+                        </div>
+                    {% else %}
+                        <div class="stock-info stock-out">
+                            <i class="bi bi-x-circle-fill"></i>
+                            <span>Rupture de stock</span>
+                        </div>
+                    {% endif %}
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <a href="{{ path('app_meuble_index') }}" class="btn-back">
+                            <i class="bi bi-arrow-left"></i> Retour
+                        </a>
+                        
+                        {% if meuble.stock > 0 %}
+                            <button class="btn-add-cart" onclick="addToCart({{ meuble.id }})">
+                                <i class="bi bi-cart-plus"></i> Ajouter au panier
+                            </button>
+                        {% else %}
+                            <button class="btn-add-cart" disabled>
+                                <i class="bi bi-slash-circle"></i> Indisponible
+                            </button>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function addToCart(meubleId) {
+    // TODO: Implémenter l'ajout au panier (sera fait plus tard avec votre binôme)
+    alert('Fonctionnalité "Ajouter au panier" sera implémentée prochainement !');
+}
+</script>
+{% endblock %}

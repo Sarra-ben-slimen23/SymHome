@@ -36,25 +36,30 @@
         }
 
         /* ── Left panel ── */
-        .login-left {
-            position: relative;
-            background: var(--charcoal);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 3rem;
-            overflow: hidden;
-        }
+       .login-left {
+    position: relative;
+    /* Remplacer le fond rose par une photo */
+    background-image: url('{{ asset("images/hero-canape3.jpg") }}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    overflow: hidden;
+}
 
-        .login-left::before {
-            content: '';
-            position: absolute;
-            top: -120px; left: -80px;
-            width: 500px; height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(245,173,24,0.18) 0%, transparent 70%);
-            pointer-events: none;
-        }
+/* Overlay sombre pour lisibilité */
+.login-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(86, 21, 48, 0.85); /* Overlay violet foncé à 85% */
+    z-index: 0;
+    pointer-events: none;
+}
 
         .login-left::after {
             content: '';
@@ -334,31 +339,35 @@
 <div class="login-wrapper">
 
     {# ── Left decorative panel ── #}
-    <div class="login-left">
-        <a href="#" class="brand">
-            <div class="brand-icon">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/>
-                </svg>
-            </div>
-            <span class="brand-name">SymHome</span>
-        </a>
-
-        <div class="left-content">
-            <h2 class="left-tagline">
-                L'élégance du<br>
-                mobilier, <span>repensée</span><br>
-                pour vous.
-            </h2>
-            <p class="left-desc">
-                Découvrez une sélection soigneuse de meubles et de décoration,
-                conçus pour transformer chaque espace en un lieu de vie unique.
-            </p>
+<div class="login-left">
+    <a href="#" class="brand" style="position: relative; z-index: 1;">
+        <div class="brand-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 9.5L12 3l9 6.5V21H3V9.5z"/>
+            </svg>
         </div>
+        <span class="brand-name">SymHome</span>
+    </a>
 
-        <p class="left-footer">&copy; 2026 SymHome — Mobilier &amp; Décoration</p>
-        <div class="deco-lines"></div>
+    <div class="left-content" style="position: relative; z-index: 1;">
+        <h2 class="left-tagline">
+            L'élégance du<br>
+            mobilier, <span>repensée</span><br>
+            pour vous.
+        </h2>
+        <p class="left-desc">
+            Découvrez une sélection soigneuse de meubles et de décoration,
+            conçus pour transformer chaque espace en un lieu de vie unique.
+        </p>
     </div>
+
+    <p class="left-footer" style="position: relative; z-index: 1;">
+        &copy; 2026 SymHome — Mobilier &amp; Décoration
+    </p>
+    <div class="deco-lines"></div>
+</div>
+
+
 
     {# ── Right form panel ── #}
     <div class="login-right">

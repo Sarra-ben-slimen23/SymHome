@@ -52,4 +52,29 @@ class MeubleRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+
+
+
+public function findAllWithFilters(string $searchTerm = '', string $categorieId = ''): array
+{
+    $qb = $this->createQueryBuilder('m')
+        ->leftJoin('m.categorie', 'c')
+        ->addSelect('c');
+    
+    // Filtre par nom
+    if (!empty($searchTerm)) {
+        $qb->andWhere('m.nom LIKE :searchTerm')
+           ->setParameter('searchTerm', '%' . $searchTerm . '%');
+    }
+    
+    // Filtre par catégorie
+    if (!empty($categorieId)) {
+        $qb->andWhere('m.categorie = :categorieId')
+           ->setParameter('categorieId', $categorieId);
+    }
+    
+    return $qb->getQuery()->getResult();
+}
+
 }
