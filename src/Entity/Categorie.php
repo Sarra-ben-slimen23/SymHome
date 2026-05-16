@@ -31,6 +31,8 @@ class Categorie
     #[ORM\OneToMany(targetEntity: Meuble::class, mappedBy: 'categorie')]
     private Collection $meubles;
 
+
+
     public function __construct()
     {
         $this->meubles = new ArrayCollection();
@@ -106,4 +108,6 @@ class Categorie
 
         return $this;
     }
+
+
 }

@@ -111,6 +111,8 @@ private ?string $emailVerificationToken = null;
     {
         $this->commandes = new ArrayCollection();
         $this->avis = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
+
     }
 
     public function getId(): ?int

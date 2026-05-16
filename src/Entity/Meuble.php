@@ -7,6 +7,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\Validator\Constraints as Assert;
+
 
 #[ORM\Entity(repositoryClass: MeubleRepository::class)]
 class Meuble
@@ -33,6 +36,16 @@ class Meuble
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
+
+
+    // Champ temporaire pour l'upload (non persisté)
+    #[Assert\File(
+        maxSize: '2M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        mimeTypesMessage: 'Veuillez uploader une image valide (JPG, PNG, WEBP)'
+    )]
+    private ?UploadedFile $imageFile = null;
+
 
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
@@ -159,6 +172,14 @@ class Meuble
 
         return $this;
     }
+
+    public function getImageFile(): ?UploadedFile { return $this->imageFile; }
+    public function setImageFile(?UploadedFile $imageFile): static 
+    { 
+        $this->imageFile = $imageFile; 
+        return $this; 
+    }
+
 
     /**
      * @return Collection<int, LigneCommande>
