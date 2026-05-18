@@ -26,8 +26,8 @@ class PaiementController extends AbstractController
 
     /**
      * Formulaire de paiement par carte.
-     * La commande existe déjà en BDD avec statut "en_attente".
-     * Ici on valide le paiement → statut passe à "complétée" → email envoyé.
+     * La commande existe déjà en BDD avec statut "en_attente_paiement".
+     * Ici on valide le paiement → statut passe à "en_cours_livraison".
      */
     #[Route('/checkout/{id}', name: 'checkout', methods: ['GET', 'POST'])]
     public function checkout(int $id, Request $request): Response
@@ -35,7 +35,7 @@ class PaiementController extends AbstractController
         $commande = $this->getCommandeSecurisee($id);
 
         // Commande déjà payée → rediriger vers confirmation
-        if ($commande->getStatut() === 'complétée') {
+        if ($commande->getStatut() !== 'en_attente_paiement') {
             $this->addFlash('info', 'Cette commande a déjà été payée.');
             return $this->redirectToRoute('commande_confirmation', ['id' => $id]);
         }
@@ -45,7 +45,7 @@ class PaiementController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             // ── Simulation du paiement ──────────
-            $commande->setStatut('en_cours_livraison'); // ou 'complétée' selon votre workflow
+            $commande->setStatut('en_cours_livraison');
             $this->em->flush();
 
             // ✅ Envoi de l'email de confirmation
@@ -53,8 +53,7 @@ class PaiementController extends AbstractController
 
             $this->addFlash('success', 'Paiement accepté ! Merci pour votre commande.');
 
-            // ✅ REDIRECTION VERS "MES COMMANDES" (historique)
-            return $this->redirectToRoute('commande_historique');
+            return $this->redirectToRoute('commande_confirmation', ['id' => $commande->getId()]);
         }
 
         return $this->render('client/paiement/checkout.html.twig', [

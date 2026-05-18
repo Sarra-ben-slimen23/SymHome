@@ -3,6 +3,7 @@
 namespace App\Form;
 
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -22,7 +23,7 @@ class PaiementType extends AbstractType
                     'class'       => 'form-control',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Veuillez saisir le nom sur la carte.']),
+                    new NotBlank(['message' => 'Remplir le champ de Nom sur la carte.']),
                 ],
             ])
             ->add('numeroCarte', TextType::class, [
@@ -33,26 +34,22 @@ class PaiementType extends AbstractType
                     'class'       => 'form-control',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Veuillez saisir le numéro de carte.']),
+                    new NotBlank(['message' => 'Remplir le champ de Numéro de carte.']),
                     new Regex([
                         'pattern' => '/^[\d ]{16,19}$/',
                         'message' => 'Le numéro de carte doit contenir 16 chiffres.',
                     ]),
                 ],
             ])
-            ->add('dateExpiration', TextType::class, [
+            ->add('dateExpiration', DateType::class, [
                 'label' => 'Date d\'expiration',
+                'widget' => 'single_text',
+                'html5' => true,
                 'attr'  => [
-                    'placeholder' => 'MM/AA',
-                    'maxlength'   => 5,
                     'class'       => 'form-control',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Veuillez saisir la date d\'expiration.']),
-                    new Regex([
-                        'pattern' => '/^(0[1-9]|1[0-2])\/\d{2}$/',
-                        'message' => 'Format attendu : MM/AA (ex: 12/27).',
-                    ]),
+                    new NotBlank(['message' => 'Remplir le champ de Date d\'expiration.']),
                 ],
             ])
             ->add('cvc', TextType::class, [
@@ -63,7 +60,7 @@ class PaiementType extends AbstractType
                     'class'       => 'form-control',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Veuillez saisir le CVC.']),
+                    new NotBlank(['message' => 'Remplir le champ de CVC.']),
                     new Length([
                         'min'        => 3,
                         'max'        => 3,

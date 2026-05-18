@@ -4,7 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Commande;
 use App\Repository\CommandeRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\CommandeService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -39,7 +39,7 @@ class AdminCommandeController extends AbstractController
     public function updateStatut(
         Request $request,
         Commande $commande,
-        EntityManagerInterface $em
+        CommandeService $commandeService
     ): Response {
 
         // Vérification CSRF
@@ -66,7 +66,7 @@ class AdminCommandeController extends AbstractController
          * -> admin ne peut rien faire
          *
          * en_cours_livraison
-         * -> admin peut seulement mettre complétée
+         * -> admin peut seulement demander la confirmation client
          *
          * complétée
          * -> aucune modification
@@ -100,13 +100,11 @@ class AdminCommandeController extends AbstractController
                 ]);
             }
 
-            $commande->setStatut('complétée');
-
-            $em->flush();
+            $commandeService->envoyerEmailConfirmationReception($commande);
 
             $this->addFlash(
                 'success',
-                'Commande marquée comme complétée.'
+                'Email de confirmation envoyé au client. Le statut passera à complétée après sa confirmation.'
             );
 
             return $this->redirectToRoute('admin_commande_show', [

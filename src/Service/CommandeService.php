@@ -9,6 +9,8 @@ use App\Repository\CommandeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\HttpFoundation\UriSigner;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Environment;
 
 class CommandeService
@@ -19,6 +21,8 @@ class CommandeService
         private MailerInterface        $mailer,
         private Environment            $twig,
         private CommandeRepository     $commandeRepository,
+        private UrlGeneratorInterface  $urlGenerator,
+        private UriSigner              $uriSigner,
         private string                 $mailerFrom,
     ) {}
 
@@ -73,7 +77,7 @@ class CommandeService
 
         // ✅ CORRECTION : le panier est vidé ICI après la création de la commande
         // mais AVANT le paiement — car la commande est déjà enregistrée en BDD.
-        // Le paiement ne fait que changer le statut en "complétée".
+        // Le paiement ne fait que changer le statut en "en_cours_livraison".
         $this->panierService->viderPanier();
 
         return $commande;
@@ -88,7 +92,7 @@ class CommandeService
     public function envoyerEmailConfirmation(Commande $commande): void
     {
         try {
-            $html = $this->twig->render('emails/confirmation_commande.html.twig', [
+            $html = $this->twig->render('client/commande/confirmation_commande.html.twig', [
                 'commande' => $commande,
             ]);
 
@@ -101,6 +105,32 @@ class CommandeService
             $this->mailer->send($email);
         } catch (\Exception $e) {
             // Ne pas bloquer si l'email échoue
+        }
+    }
+
+    public function envoyerEmailConfirmationReception(Commande $commande): void
+    {
+        try {
+            $url = $this->urlGenerator->generate(
+                'commande_confirmer_reception',
+                ['id' => $commande->getId()],
+                UrlGeneratorInterface::ABSOLUTE_URL
+            );
+
+            $html = $this->twig->render('client/commande/confirmation_commande.html.twig', [
+                'commande' => $commande,
+                'confirmationUrl' => $this->uriSigner->sign($url),
+            ]);
+
+            $email = (new Email())
+                ->from($this->mailerFrom)
+                ->to($commande->getUser()->getEmail())
+                ->subject('Confirmez la réception de votre commande ' . $commande->getNumero())
+                ->html($html);
+
+            $this->mailer->send($email);
+        } catch (\Exception $e) {
+            // Ne pas bloquer l'administration si l'email échoue
         }
     }
 

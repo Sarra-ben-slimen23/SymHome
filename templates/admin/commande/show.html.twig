@@ -222,15 +222,12 @@
 
                                 <td class="d-flex align-items-center">
 
-                                    {% if ligne.meuble.image %}
-
-                                        <img
-                                            src="{{ asset('uploads/meubles/' ~ ligne.meuble.image) }}"
-                                            class="product-img"
-                                            alt="{{ ligne.meuble.nom }}"
-                                        >
-
-                                    {% endif %}
+                                    {% set imagePath = ligne.meuble.image ? (ligne.meuble.image starts with 'uploads/' ? ligne.meuble.image : 'uploads/meubles/' ~ ligne.meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                                    <img
+                                        src="{{ asset(imagePath) }}"
+                                        class="product-img"
+                                        alt="{{ ligne.meuble.nom }}"
+                                    >
 
                                     {{ ligne.meuble.nom }}
 
@@ -241,11 +238,11 @@
                                 </td>
 
                                 <td class="text-end">
-                                    {{ ligne.prixUnitaire|number_format(3, ',', ' ') }} TND
+                                    {{ ligne.prixUnitaire|number_format(3, ',', ' ') }} DT
                                 </td>
 
                                 <td class="text-end fw-bold">
-                                    {{ (ligne.prixUnitaire * ligne.quantite)|number_format(3, ',', ' ') }} TND
+                                    {{ (ligne.prixUnitaire * ligne.quantite)|number_format(3, ',', ' ') }} DT
                                 </td>
 
                             </tr>
@@ -259,7 +256,7 @@
                             </td>
 
                             <td class="text-end total-value">
-                                {{ commande.total|number_format(3, ',', ' ') }} TND
+                                {{ commande.total|number_format(3, ',', ' ') }} DT
                             </td>
 
                         </tr>
@@ -354,7 +351,11 @@
 
                         <i class="bi bi-check-circle me-1"></i>
 
-                        Valider
+                        {% if commande.statut == 'en_cours_livraison' %}
+                            Envoyer confirmation
+                        {% else %}
+                            Valider
+                        {% endif %}
 
                     </button>
 

@@ -1,0 +1,125 @@
+<style>
+    input.is-invalid,
+    textarea.is-invalid,
+    select.is-invalid,
+    .form-control.is-invalid,
+    .form-select.is-invalid,
+    .form-check-input.is-invalid {
+        border-color: #dc3545 !important;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.12) !important;
+    }
+
+    .client-field-error {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        color: #dc3545;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const controlsSelector = 'input:not([type="hidden"]):not([type="submit"]):not([type="button"]), textarea, select';
+
+    function getLabel(control) {
+        if (control.id) {
+            const explicitLabel = document.querySelector(`label[for="${CSS.escape(control.id)}"]`);
+            if (explicitLabel) {
+                return explicitLabel.textContent.trim().replace(/\s+/g, ' ');
+            }
+        }
+
+        const wrappedLabel = control.closest('label');
+        if (wrappedLabel) {
+            return wrappedLabel.textContent.trim().replace(/\s+/g, ' ');
+        }
+
+        return control.getAttribute('placeholder') || control.getAttribute('name') || 'ce champ';
+    }
+
+    function getErrorContainer(control) {
+        return control.closest('.mb-3, .form-group, .field, .col, [class*="col-"], .form-check') || control.parentElement;
+    }
+
+    function clearError(control) {
+        control.classList.remove('is-invalid');
+
+        const container = getErrorContainer(control);
+        const existingError = container?.querySelector(`.client-field-error[data-for="${control.id || control.name}"]`);
+        if (existingError) {
+            existingError.remove();
+        }
+    }
+
+    function showError(control) {
+        clearError(control);
+        control.classList.add('is-invalid');
+
+        const container = getErrorContainer(control);
+        if (!container) {
+            return;
+        }
+
+        const error = document.createElement('div');
+        error.className = 'client-field-error';
+        error.dataset.for = control.id || control.name;
+        error.textContent = `Remplir le champ de ${getLabel(control)}`;
+        container.appendChild(error);
+    }
+
+    function isEmpty(control) {
+        if (control.type === 'checkbox' || control.type === 'radio') {
+            return !control.checked;
+        }
+
+        return control.value.trim() === '';
+    }
+
+    document.querySelectorAll('form').forEach(function (form) {
+        form.noValidate = true;
+
+        form.addEventListener('submit', function (event) {
+            let firstInvalid = null;
+
+            form.querySelectorAll(controlsSelector).forEach(function (control) {
+                if (control.disabled || !control.required) {
+                    clearError(control);
+                    return;
+                }
+
+                if (isEmpty(control)) {
+                    showError(control);
+                    firstInvalid = firstInvalid || control;
+                } else {
+                    clearError(control);
+                }
+            });
+
+            if (firstInvalid) {
+                event.preventDefault();
+                firstInvalid.focus();
+            }
+        });
+
+        form.querySelectorAll(controlsSelector).forEach(function (control) {
+            control.addEventListener('input', function () {
+                if (!control.required || isEmpty(control)) {
+                    return;
+                }
+
+                clearError(control);
+            });
+
+            control.addEventListener('change', function () {
+                if (!control.required || isEmpty(control)) {
+                    return;
+                }
+
+                clearError(control);
+            });
+        });
+    });
+});
+</script>

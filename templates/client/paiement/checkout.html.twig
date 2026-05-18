@@ -78,7 +78,24 @@ body{
 .summary-item{
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     padding: 10px 0;
+}
+
+.summary-product{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-image{
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #f1f1f1;
+    flex: 0 0 auto;
 }
 
 .summary-total{
@@ -202,7 +219,7 @@ body{
 
                             <i class="bi bi-lock-fill me-2"></i>
 
-                            Payer {{ commande.total|number_format(2, ',', ' ') }} €
+                            Payer {{ commande.total|number_format(2, ',', ' ') }} DT
 
                         </button>
 
@@ -239,17 +256,25 @@ body{
 
                         <div class="summary-item">
 
-                            <div>
+                            <div class="summary-product">
+                                {% set imagePath = ligne.meuble.image ? (ligne.meuble.image starts with 'uploads/' ? ligne.meuble.image : 'uploads/meubles/' ~ ligne.meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                                <img
+                                    src="{{ asset(imagePath) }}"
+                                    alt="{{ ligne.meuble.nom }}"
+                                    class="summary-image"
+                                >
+                                <div>
                                 <div class="fw-medium">
                                     {{ ligne.meuble.nom }}
                                 </div>
                                 <small class="text-muted">
-                                    Qté {{ ligne.quantite }} × {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                                    Qté {{ ligne.quantite }} × {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT
                                 </small>
+                                </div>
                             </div>
 
                             <div class="fw-semibold">
-                                {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €
+                                {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} DT
                             </div>
 
                         </div>
@@ -270,7 +295,7 @@ body{
                         <span>Total</span>
 
                         <span>
-                            {{ commande.total|number_format(2, ',', ' ') }} €
+                            {{ commande.total|number_format(2, ',', ' ') }} DT
                         </span>
 
                     </div>
@@ -290,13 +315,6 @@ body{
 document.getElementById('numeroCarte').addEventListener('input', function (e) {
     let val = e.target.value.replace(/\D/g, '').substring(0, 16);
     e.target.value = val.match(/.{1,4}/g)?.join(' ') ?? val;
-});
-
-document.getElementById('dateExpiration').addEventListener('input', function (e) {
-    let val = e.target.value.replace(/\D/g, '').substring(0, 4);
-    e.target.value = (val.length >= 3)
-        ? val.substring(0,2) + '/' + val.substring(2)
-        : val;
 });
 
 document.getElementById('cvc').addEventListener('input', function (e) {

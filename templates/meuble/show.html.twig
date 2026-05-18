@@ -125,6 +125,22 @@
         flex-wrap: wrap;
     }
 
+    .cart-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .quantity-input {
+        width: 90px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+        font-weight: 600;
+    }
+
     .btn-back {
         background: transparent;
         border: 2px solid var(--dark);
@@ -184,7 +200,7 @@
         .action-buttons {
             flex-direction: column;
         }
-        .btn-back, .btn-add-cart {
+        .btn-back, .btn-add-cart, .cart-form {
             width: 100%;
             justify-content: center;
         }
@@ -234,7 +250,7 @@
                     <h1 class="product-title">{{ meuble.nom }}</h1>
 
                     <div class="product-price">
-                        {{ meuble.prix|number_format(2, ',', ' ') }} TND
+                        {{ meuble.prix|number_format(2, ',', ' ') }} DT
                     </div>
 
                     <div class="product-description">
@@ -266,9 +282,21 @@
                         </a>
                         
                         {% if meuble.stock > 0 %}
-                            <button class="btn-add-cart" onclick="addToCart({{ meuble.id }})">
-                                <i class="bi bi-cart-plus"></i> Ajouter au panier
-                            </button>
+                            <form method="post" action="{{ path('panier_ajouter', {id: meuble.id}) }}" class="cart-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('panier_ajouter_' ~ meuble.id) }}">
+                                <input
+                                    type="number"
+                                    name="quantite"
+                                    value="1"
+                                    min="1"
+                                    max="{{ meuble.stock }}"
+                                    class="quantity-input"
+                                    aria-label="Quantité"
+                                >
+                                <button type="submit" class="btn-add-cart">
+                                    <i class="bi bi-cart-plus"></i> Ajouter au panier
+                                </button>
+                            </form>
                         {% else %}
                             <button class="btn-add-cart" disabled>
                                 <i class="bi bi-slash-circle"></i> Indisponible
@@ -285,11 +313,3 @@
 </div>
 {% endblock %}
 
-{% block javascripts %}
-<script>
-function addToCart(meubleId) {
-    // TODO: Implémenter l'ajout au panier (sera fait plus tard avec votre binôme)
-    alert('Fonctionnalité "Ajouter au panier" sera implémentée prochainement !');
-}
-</script>
-{% endblock %}

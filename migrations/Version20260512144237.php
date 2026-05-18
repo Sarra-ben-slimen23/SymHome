@@ -14,7 +14,7 @@ final class Version20260512144237 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Remove the temporary created_at column from categorie.';
     }
 
     public function up(Schema $schema): void
@@ -26,6 +26,6 @@ final class Version20260512144237 extends AbstractMigration
     public function down(Schema $schema): void
     {
         // this down() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE categorie ADD created_at DATETIME NOT NULL');
+        $this->addSql('ALTER TABLE categorie ADD created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP');
     }
 }

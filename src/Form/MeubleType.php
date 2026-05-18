@@ -20,7 +20,7 @@ class MeubleType extends AbstractType
             ->add('nom')
             ->add('description')
             ->add('prix', null, [
-                'label' => 'Prix (TND)',  
+                'label' => 'Prix (DT)',  
                 'attr' => [
                     'step' => '0.001',   
                     'min' => '0'

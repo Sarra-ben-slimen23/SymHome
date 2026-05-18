@@ -49,9 +49,24 @@ public function index(
     //  Récupérer les paramètres GET (avec valeurs par défaut)
     $searchTerm = $request->query->get('search', '');
     $categorieId = $request->query->get('categorie', null); // ⚠️ null si vide
+    $page = max(1, (int) $request->query->get('page', 1)); // Au moins 1
+    $itemsPerPage = 12; // Nombre de produits par page
     
-    //  Appel de ta méthode de filtrage
-    $meubles = $meubleRepository->findAllWithFilters($searchTerm, $categorieId);
+    //  Appel de la méthode de filtrage avec pagination
+    $result = $meubleRepository->findAllWithFiltersPaginated($searchTerm, $categorieId, $page, $itemsPerPage);
+    $meubles = $result['meubles'];
+    $totalItems = $result['total'];
+    
+    // Calculer le nombre de pages
+    $totalPages = ceil($totalItems / $itemsPerPage);
+    
+    // Vérifier que la page demandée n'est pas hors limites
+    if ($page > $totalPages && $totalPages > 0) {
+        return $this->redirectToRoute('app_meuble_index', array_merge(
+            $request->query->all(),
+            ['page' => $totalPages]
+        ));
+    }
     
     // Récupérer toutes les catégories pour le select du filtre
     $categories = $categorieRepository->findAll();
@@ -60,7 +75,11 @@ public function index(
         'meubles' => $meubles,
         'categories' => $categories,
         'searchTerm' => $searchTerm,
-        'categorieId' => $categorieId, // Pour garder le select pré-rempli
+        'categorieId' => $categorieId,
+        'currentPage' => $page,
+        'totalPages' => $totalPages,
+        'totalItems' => $totalItems,
+        'itemsPerPage' => $itemsPerPage,
     ]);
 }
 

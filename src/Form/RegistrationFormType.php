@@ -34,6 +34,13 @@ class RegistrationFormType extends AbstractType
                     new NotBlank(['message' => 'Veuillez entrer votre nom']),
                 ],
             ])
+            ->add('telephone', TextType::class, [
+                'label' => 'Numéro de Téléphone',
+                'required' => false,
+                'attr' => [
+                    'placeholder' => '+33 6 12 34 56 78',
+                ],
+            ])
             ->add('email', EmailType::class, [
                 'label' => 'Email',
                 'constraints' => [

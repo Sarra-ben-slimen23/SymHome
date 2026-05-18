@@ -126,6 +126,21 @@
             color:#561530;
         }
 
+        .confirm-action{
+            margin-top:30px;
+            text-align:center;
+        }
+
+        .confirm-button{
+            display:inline-block;
+            background:#F5AD18;
+            color:#000;
+            text-decoration:none;
+            font-weight:bold;
+            padding:14px 24px;
+            border-radius:999px;
+        }
+
         .footer{
             text-align:center;
             padding:20px;
@@ -220,11 +235,11 @@
                     </td>
 
                     <td class="text-right">
-                        {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                        {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT
                     </td>
 
                     <td class="text-right">
-                        {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €
+                        {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} DT
                     </td>
                 </tr>
             {% endfor %}
@@ -238,16 +253,28 @@
                     </td>
 
                     <td class="text-right total-price">
-                        {{ commande.total|number_format(2, ',', ' ') }} €
+                        {{ commande.total|number_format(2, ',', ' ') }} DT
                     </td>
                 </tr>
             </tfoot>
         </table>
 
         <div class="thank-you">
-            Merci pour votre confiance ❤️<br>
-            L’équipe SymHome vous remercie pour votre achat.
+            {% if confirmationUrl is defined %}
+                Votre commande est arrivée ? Confirmez la réception pour finaliser son statut.
+            {% else %}
+                Merci pour votre confiance ❤️<br>
+                L’équipe SymHome vous remercie pour votre achat.
+            {% endif %}
         </div>
+
+        {% if confirmationUrl is defined %}
+            <div class="confirm-action">
+                <a href="{{ confirmationUrl }}" class="confirm-button">
+                    Confirmer ma commande
+                </a>
+            </div>
+        {% endif %}
 
     </div>
 

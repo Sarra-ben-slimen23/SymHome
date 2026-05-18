@@ -207,6 +207,73 @@
         color: var(--primary);
         margin-bottom: 20px;
     }
+
+    /* Pagination Styles */
+    .pagination-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .pagination {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .pagination li {
+        display: inline-block;
+    }
+
+    .pagination a,
+    .pagination span {
+        display: block;
+        padding: 10px 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        transition: all 0.3s ease;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    .pagination a:hover {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: var(--dark);
+    }
+
+    .pagination .active span {
+        background: var(--dark);
+        color: white;
+        border-color: var(--dark);
+    }
+
+    .pagination .disabled span {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .pagination-info {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .pagination .ellipsis {
+        padding: 10px 8px;
+        cursor: default;
+    }
+
 </style>
 {% endblock %}
 
@@ -291,7 +358,7 @@
                         <h3 class="product-title">{{ meuble.nom }}</h3>
                         
                         <div class="product-price">
-                            {{ meuble.prix|number_format(2, ',', ' ') }} TND
+                            {{ meuble.prix|number_format(2, ',', ' ') }} DT
                         </div>
                         
                         <div class="product-stock">
@@ -316,9 +383,13 @@
                             </a>
                             
                             {% if meuble.stock > 0 %}
-                                <button class="btn btn-cart" onclick="addToCart({{ meuble.id }})">
-                                    <i class="bi bi-cart-plus"></i> Ajouter
-                                </button>
+                                <form method="post" action="{{ path('panier_ajouter', {id: meuble.id}) }}" class="flex-fill">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('panier_ajouter_' ~ meuble.id) }}">
+                                    <input type="hidden" name="quantite" value="1">
+                                    <button type="submit" class="btn btn-cart w-100">
+                                        <i class="bi bi-cart-plus"></i> Ajouter
+                                    </button>
+                                </form>
                             {% else %}
                                 <button class="btn btn-cart" disabled>
                                     Indisponible
@@ -329,6 +400,95 @@
                 </div>
             {% endfor %}
         </div>
+
+        <!-- Pagination Info -->
+        {% if totalItems > 0 %}
+        <div class="pagination-info">
+            Affichage de {{ (currentPage - 1) * itemsPerPage + 1 }} à {{ currentPage * itemsPerPage > totalItems ? totalItems : currentPage * itemsPerPage }} 
+            sur {{ totalItems }} produit{{ totalItems > 1 ? 's' : '' }}
+        </div>
+        {% endif %}
+
+        <!-- Pagination Controls -->
+        {% if totalPages > 1 %}
+        <div class="pagination-section">
+            <nav aria-label="Pagination">
+                <ul class="pagination">
+                    <!-- Bouton Précédent -->
+                    <li class="{% if currentPage <= 1 %}disabled{% endif %}">
+                        {% if currentPage > 1 %}
+                            <a href="{{ path('app_meuble_index', {page: currentPage - 1, search: searchTerm, categorie: categorieId}) }}" 
+                               rel="prev" 
+                               title="Page précédente">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                        {% else %}
+                            <span title="Page précédente">
+                                <i class="bi bi-chevron-left"></i>
+                            </span>
+                        {% endif %}
+                    </li>
+
+                    <!-- Numéros de pages -->
+                    {% set startPage = currentPage - 2 > 1 ? currentPage - 2 : 1 %}
+                    {% set endPage = currentPage + 2 < totalPages ? currentPage + 2 : totalPages %}
+
+                    {% if startPage > 1 %}
+                        <li>
+                            <a href="{{ path('app_meuble_index', {page: 1, search: searchTerm, categorie: categorieId}) }}" title="Aller à la page 1">
+                                1
+                            </a>
+                        </li>
+                        {% if startPage > 2 %}
+                            <li>
+                                <span class="ellipsis">...</span>
+                            </li>
+                        {% endif %}
+                    {% endif %}
+
+                    {% for i in range(startPage, endPage) %}
+                        <li class="{% if i == currentPage %}active{% endif %}">
+                            {% if i == currentPage %}
+                                <span>{{ i }}</span>
+                            {% else %}
+                                <a href="{{ path('app_meuble_index', {page: i, search: searchTerm, categorie: categorieId}) }}" title="Aller à la page {{ i }}">
+                                    {{ i }}
+                                </a>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+
+                    {% if endPage < totalPages %}
+                        {% if endPage < totalPages - 1 %}
+                            <li>
+                                <span class="ellipsis">...</span>
+                            </li>
+                        {% endif %}
+                        <li>
+                            <a href="{{ path('app_meuble_index', {page: totalPages, search: searchTerm, categorie: categorieId}) }}" title="Aller à la page {{ totalPages }}">
+                                {{ totalPages }}
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <!-- Bouton Suivant -->
+                    <li class="{% if currentPage >= totalPages %}disabled{% endif %}">
+                        {% if currentPage < totalPages %}
+                            <a href="{{ path('app_meuble_index', {page: currentPage + 1, search: searchTerm, categorie: categorieId}) }}" 
+                               rel="next" 
+                               title="Page suivante">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                        {% else %}
+                            <span title="Page suivante">
+                                <i class="bi bi-chevron-right"></i>
+                            </span>
+                        {% endif %}
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
     {% else %}
         <div class="no-products">
             <i class="bi bi-box-seam"></i>
@@ -340,13 +500,4 @@
         </div>
     {% endif %}
 </div>
-{% endblock %}
-
-{% block javascripts %}
-<script>
-function addToCart(meubleId) {
-    // TODO: Implémenter l'ajout au panier (sera fait plus tard)
-    alert('Produit ajouté au panier ! (Fonctionnalité à implémenter)');
-}
-</script>
 {% endblock %}

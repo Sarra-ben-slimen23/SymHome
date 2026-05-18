@@ -280,7 +280,7 @@
                 Ajoutez des meubles à votre panier pour commencer vos achats.
             </p>
 
-            <a href="#"
+            <a href="{{ path('app_meuble_index') }}"
                class="btn symhome-btn px-4 py-3">
 
                 <i class="bi bi-shop me-2"></i>
@@ -336,23 +336,12 @@
 
                                             <div class="d-flex align-items-center gap-3">
 
-                                                {% if item.meuble.image %}
-
-                                                    <img
-                                                        src="{{ asset('uploads/meubles/' ~ item.meuble.image) }}"
-                                                        alt="{{ item.meuble.nom }}"
-                                                        class="product-image"
-                                                    >
-
-                                                {% else %}
-
-                                                    <div class="product-placeholder">
-
-                                                        <i class="bi bi-image"></i>
-
-                                                    </div>
-
-                                                {% endif %}
+                                                {% set imagePath = item.meuble.image ? (item.meuble.image starts with 'uploads/' ? item.meuble.image : 'uploads/meubles/' ~ item.meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                                                <img
+                                                    src="{{ asset(imagePath) }}"
+                                                    alt="{{ item.meuble.nom }}"
+                                                    class="product-image"
+                                                >
 
                                                 <div>
 
@@ -382,7 +371,7 @@
 
                                         <td class="text-center price">
 
-                                            {{ item.meuble.prix|number_format(2, ',', ' ') }} €
+                                            {{ item.meuble.prix|number_format(2, ',', ' ') }} DT
 
                                         </td>
 
@@ -410,7 +399,7 @@
 
                                         <td class="text-end subtotal">
 
-                                            {{ item.sousTotal|number_format(2, ',', ' ') }} €
+                                            {{ item.sousTotal|number_format(2, ',', ' ') }} DT
 
                                         </td>
 
@@ -452,7 +441,7 @@
                 {# Actions #}
                 <div class="d-flex flex-wrap justify-content-between gap-3 mt-4">
 
-                    <a href="#"
+                    <a href="{{ path('app_meuble_index') }}"
                        class="btn symhome-btn-outline">
 
                         <i class="bi bi-arrow-left me-2"></i>
@@ -509,7 +498,7 @@
                                 </span>
 
                                 <span class="fw-semibold">
-                                    {{ panier.total|number_format(2, ',', ' ') }} €
+                                    {{ panier.total|number_format(2, ',', ' ') }} DT
                                 </span>
 
                             </div>
@@ -535,7 +524,7 @@
                                 </span>
 
                                 <span class="total-price">
-                                    {{ panier.total|number_format(2, ',', ' ') }} €
+                                    {{ panier.total|number_format(2, ',', ' ') }} DT
                                 </span>
 
                             </div>

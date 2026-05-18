@@ -321,11 +321,10 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-3">
-                                            {% if ligne.meuble.image %}
-                                                <img src="{{ asset('uploads/meubles/' ~ ligne.meuble.image) }}"
-                                                     alt="{{ ligne.meuble.nom }}"
-                                                     class="product-image">
-                                            {% endif %}
+                                            {% set imagePath = ligne.meuble.image ? (ligne.meuble.image starts with 'uploads/' ? ligne.meuble.image : 'uploads/meubles/' ~ ligne.meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                                            <img src="{{ asset(imagePath) }}"
+                                                 alt="{{ ligne.meuble.nom }}"
+                                                 class="product-image">
                                             <div>
                                                 <div class="product-name">{{ ligne.meuble.nom }}</div>
                                                 <div class="product-category">{{ ligne.meuble.categorie.nom }}</div>
@@ -333,8 +332,8 @@
                                         </div>
                                     </td>
                                     <td class="text-center fw-semibold">{{ ligne.quantite }}</td>
-                                    <td class="text-end">{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €</td>
-                                    <td class="text-end fw-bold">{{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €</td>
+                                    <td class="text-end">{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT</td>
+                                    <td class="text-end fw-bold">{{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} DT</td>
                                 </tr>
                             {% endfor %}
                             </tbody>
@@ -345,7 +344,7 @@
                                         Total de la commande
                                     </td>
                                     <td class="text-end total-price py-4">
-                                        {{ commande.total|number_format(2, ',', ' ') }} €
+                                        {{ commande.total|number_format(2, ',', ' ') }} DT
                                     </td>
                                 </tr>
                             </tfoot>

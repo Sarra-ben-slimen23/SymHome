@@ -77,4 +77,77 @@ public function findAllWithFilters(string $searchTerm = '', ?int $categorieId = 
     return $qb->getQuery()->getResult();
 }
 
+/**
+ * Retourne le nombre total de meubles avec les filtres appliqués
+ */
+public function countAllWithFilters(string $searchTerm = '', ?int $categorieId = null): int
+{
+    $qb = $this->createQueryBuilder('m');
+    
+    // Filtre par nom
+    if (!empty($searchTerm)) {
+        $qb->andWhere('m.nom LIKE :searchTerm')
+           ->setParameter('searchTerm', '%' . $searchTerm . '%');
+    }
+    
+    // Filtre par catégorie (seulement si un ID est fourni)
+    if ($categorieId !== null) {
+        $qb->andWhere('m.categorie = :categorieId')
+           ->setParameter('categorieId', $categorieId);
+    }
+    
+    return (int) $qb
+        ->select('COUNT(m)')
+        ->getQuery()
+        ->getSingleScalarResult();
+}
+
+/**
+ * Retourne les meubles avec pagination
+ * @return array{meubles: Meuble[], total: int}
+ */
+public function findAllWithFiltersPaginated(
+    string $searchTerm = '', 
+    ?int $categorieId = null, 
+    int $page = 1, 
+    int $itemsPerPage = 12
+): array
+{
+    $qb = $this->createQueryBuilder('m')
+        ->leftJoin('m.categorie', 'c')
+        ->addSelect('c');
+    
+    // Filtre par nom
+    if (!empty($searchTerm)) {
+        $qb->andWhere('m.nom LIKE :searchTerm')
+           ->setParameter('searchTerm', '%' . $searchTerm . '%');
+    }
+    
+    // Filtre par catégorie (seulement si un ID est fourni)
+    if ($categorieId !== null) {
+        $qb->andWhere('m.categorie = :categorieId')
+           ->setParameter('categorieId', $categorieId);
+    }
+    
+    // Compter le total avant pagination
+    $countQb = clone $qb;
+    $total = (int) $countQb
+        ->select('COUNT(m)')
+        ->getQuery()
+        ->getSingleScalarResult();
+    
+    // Appliquer pagination
+    $offset = ($page - 1) * $itemsPerPage;
+    $meubles = $qb
+        ->setFirstResult($offset)
+        ->setMaxResults($itemsPerPage)
+        ->getQuery()
+        ->getResult();
+    
+    return [
+        'meubles' => $meubles,
+        'total' => $total,
+    ];
+}
+
 }
