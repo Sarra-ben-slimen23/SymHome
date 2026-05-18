@@ -56,7 +56,7 @@ class MeubleRepository extends ServiceEntityRepository
 
 
 
-public function findAllWithFilters(string $searchTerm = '', string $categorieId = ''): array
+public function findAllWithFilters(string $searchTerm = '', ?int $categorieId = null): array
 {
     $qb = $this->createQueryBuilder('m')
         ->leftJoin('m.categorie', 'c')
@@ -68,8 +68,8 @@ public function findAllWithFilters(string $searchTerm = '', string $categorieId 
            ->setParameter('searchTerm', '%' . $searchTerm . '%');
     }
     
-    // Filtre par catégorie
-    if (!empty($categorieId)) {
+    // Filtre par catégorie (seulement si un ID est fourni)
+    if ($categorieId !== null) {
         $qb->andWhere('m.categorie = :categorieId')
            ->setParameter('categorieId', $categorieId);
     }

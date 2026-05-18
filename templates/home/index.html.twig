@@ -101,19 +101,9 @@
                     <i class="bi bi-grid-fill me-2"></i> Découvrir nos meubles
                 </a>
 
-                {% if app.user %}
-                    <div class="alert alert-success mt-4" style="max-width: 400px;">
-                        Connecté en tant que <strong>{{ app.user.email }}</strong>
-                    </div>
-                    <div class="mt-3">
+                <div class="mt-3">
                         <a href="{{ path('app_logout') }}" class="btn btn-outline-light btn-sm">Se déconnecter</a>
                     </div>
-                {% else %}
-                    <div class="mt-4">
-                        <a href="{{ path('app_login') }}" class="btn btn-outline-light me-2">Se connecter</a>
-                        <a href="{{ path('app_register') }}" class="btn btn-warning">S'inscrire</a>
-                    </div>
-                {% endif %}
             </div>
 
             <img
@@ -137,7 +127,7 @@
                     </div>
                     <h5 class="card-title fw-bold" style="color: #561530;">Séjour</h5>
                     <p class="card-text text-muted">Canapés, tables basses, meubles TV</p>
-                    <a href="{{ path('app_meuble_index') }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
+                    <a href="{{ path('app_meuble_index', {'categorie': 1}) }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
                 </div>
             </div>
         </div>
@@ -150,7 +140,7 @@
                     </div>
                     <h5 class="card-title fw-bold" style="color: #561530;">Chambre</h5>
                     <p class="card-text text-muted">Lits, armoires, tables de chevet</p>
-                    <a href="{{ path('app_meuble_index') }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
+                    <a href="{{ path('app_meuble_index', {'categorie': 2}) }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
                 </div>
             </div>
         </div>
@@ -163,7 +153,7 @@
                     </div>
                     <h5 class="card-title fw-bold" style="color: #561530;">Bureau</h5>
                     <p class="card-text text-muted">Bureaux, chaises ergonomiques, étagères</p>
-                    <a href="{{ path('app_meuble_index') }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
+                    <a href="{{ path('app_meuble_index', {'categorie': 3}) }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
                 </div>
             </div>
         </div>
@@ -176,7 +166,7 @@
                     </div>
                     <h5 class="card-title fw-bold" style="color: #561530;">Cuisine</h5>
                     <p class="card-text text-muted">Table de repas, chaises, éléments de cuisine</p>
-                    <a href="{{ path('app_meuble_index') }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
+                    <a href="{{ path('app_meuble_index', {'categorie': 4}) }}" class="btn btn-sm btn-outline-secondary mt-2">Voir</a>
                 </div>
             </div>
         </div>
