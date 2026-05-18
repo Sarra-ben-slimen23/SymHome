@@ -1,0 +1,581 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Mon Panier{% endblock %}
+
+{% block body %}
+
+<style>
+
+    body{
+        background-color: #f8f9fa;
+    }
+
+    .symhome-title{
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .symhome-card{
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    }
+
+    .symhome-card-header{
+        background: linear-gradient(135deg, #9E1C60, #561530);
+        color: white;
+        padding: 20px 24px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .symhome-table thead{
+        background: #561530;
+        color: white;
+    }
+
+    .symhome-table th{
+        border: none;
+        padding: 18px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .symhome-table td{
+        padding: 20px 18px;
+        vertical-align: middle;
+    }
+
+    .symhome-table tbody tr{
+        transition: 0.25s;
+    }
+
+    .symhome-table tbody tr:hover{
+        background: rgba(245, 173, 24, 0.08);
+    }
+
+    .product-image{
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 2px solid #f1f1f1;
+    }
+
+    .product-placeholder{
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        background: #f1f1f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+    }
+
+    .product-name{
+        font-weight: 600;
+        color: #000;
+        font-size: 15px;
+    }
+
+    .product-category{
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    .stock-warning{
+        color: #dc3545;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .price{
+        color: #561530;
+        font-weight: 600;
+    }
+
+    .subtotal{
+        color: #9E1C60;
+        font-weight: 700;
+    }
+
+    .quantity-input{
+        width: 80px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        padding: 8px;
+        transition: 0.3s;
+    }
+
+    .quantity-input:focus{
+        border-color: #9E1C60;
+        box-shadow: 0 0 0 0.2rem rgba(158, 28, 96, 0.15);
+    }
+
+    .symhome-btn{
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 12px 22px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn:hover{
+        background: #e49f12;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-outline{
+        border: 2px solid #9E1C60;
+        color: #9E1C60;
+        background: transparent;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 12px 22px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-outline:hover{
+        background: #9E1C60;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete{
+        border-radius: 12px;
+        transition: 0.3s;
+    }
+
+    .btn-delete:hover{
+        transform: scale(1.05);
+    }
+
+    .summary-box{
+        background: #fff7e8;
+        border-left: 5px solid #F5AD18;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .total-price{
+        color: #9E1C60;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .empty-state{
+        background: white;
+        border-radius: 24px;
+        padding: 70px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .empty-icon{
+        width: 130px;
+        height: 130px;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(245, 173, 24, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .empty-icon i{
+        font-size: 4.5rem;
+        color: #F5AD18;
+    }
+
+    .empty-title{
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .alert-success{
+        border: none;
+        border-radius: 16px;
+        background: #e7f8ed;
+    }
+
+    .alert-warning{
+        border: none;
+        border-radius: 16px;
+        background: #fff4d6;
+    }
+
+</style>
+
+<div class="container py-5">
+
+    {# Header #}
+    <div class="mb-5">
+
+        <h1 class="symhome-title mb-2">
+            Mon Panier
+        </h1>
+
+        <p class="text-muted mb-0">
+            Consultez vos articles avant de passer commande.
+        </p>
+
+    </div>
+
+    {# Alerts #}
+    {% for message in app.flashes('success') %}
+
+        <div class="alert alert-success alert-dismissible fade show mb-4">
+
+            <i class="bi bi-check-circle me-2"></i>
+
+            {{ message }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+
+        <div class="alert alert-warning alert-dismissible fade show mb-4">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            {{ message }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    {% endfor %}
+
+    {% if panier.panierItems is empty %}
+
+        {# Empty Cart #}
+        <div class="empty-state">
+
+            <div class="empty-icon mb-4">
+
+                <i class="bi bi-cart-x"></i>
+
+            </div>
+
+            <h3 class="empty-title mb-3">
+                Votre panier est vide
+            </h3>
+
+            <p class="text-muted mb-4">
+                Ajoutez des meubles à votre panier pour commencer vos achats.
+            </p>
+
+            <a href="#"
+               class="btn symhome-btn px-4 py-3">
+
+                <i class="bi bi-shop me-2"></i>
+
+                Continuer mes achats
+
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="row g-4">
+
+            {# Produits #}
+            <div class="col-lg-8">
+
+                <div class="card symhome-card">
+
+                    <div class="symhome-card-header">
+
+                        <i class="bi bi-cart3 me-2"></i>
+
+                        Articles du panier
+
+                    </div>
+
+                    <div class="card-body p-0">
+
+                        <div class="table-responsive">
+
+                            <table class="table symhome-table align-middle mb-0">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th class="text-center">Prix</th>
+                                        <th class="text-center">Qté</th>
+                                        <th class="text-end">Sous-total</th>
+                                        <th></th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                {% for item in panier.panierItems %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <div class="d-flex align-items-center gap-3">
+
+                                                {% if item.meuble.image %}
+
+                                                    <img
+                                                        src="{{ asset('uploads/meubles/' ~ item.meuble.image) }}"
+                                                        alt="{{ item.meuble.nom }}"
+                                                        class="product-image"
+                                                    >
+
+                                                {% else %}
+
+                                                    <div class="product-placeholder">
+
+                                                        <i class="bi bi-image"></i>
+
+                                                    </div>
+
+                                                {% endif %}
+
+                                                <div>
+
+                                                    <div class="product-name">
+                                                        {{ item.meuble.nom }}
+                                                    </div>
+
+                                                    <div class="product-category">
+                                                        {{ item.meuble.categorie.nom }}
+                                                    </div>
+
+                                                    {% if item.meuble.stock < item.quantite %}
+
+                                                        <div class="stock-warning mt-1">
+
+                                                            Stock insuffisant
+
+                                                        </div>
+
+                                                    {% endif %}
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td class="text-center price">
+
+                                            {{ item.meuble.prix|number_format(2, ',', ' ') }} €
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <form method="post"
+                                                  action="{{ path('panier_modifier', {itemId: item.id}) }}"
+                                                  class="d-flex justify-content-center">
+
+                                                <input type="hidden"
+                                                       name="_token"
+                                                       value="{{ csrf_token('panier_modifier_' ~ item.id) }}">
+
+                                                <input type="number"
+                                                       name="quantite"
+                                                       value="{{ item.quantite }}"
+                                                       min="1"
+                                                       max="{{ item.meuble.stock }}"
+                                                       class="form-control quantity-input text-center"
+                                                       onchange="this.form.submit()">
+
+                                            </form>
+
+                                        </td>
+
+                                        <td class="text-end subtotal">
+
+                                            {{ item.sousTotal|number_format(2, ',', ' ') }} €
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <form method="post"
+                                                  action="{{ path('panier_supprimer', {itemId: item.id}) }}">
+
+                                                <input type="hidden"
+                                                       name="_token"
+                                                       value="{{ csrf_token('panier_supprimer_' ~ item.id) }}">
+
+                                                <button type="submit"
+                                                        class="btn btn-outline-danger btn-delete"
+                                                        onclick="return confirm('Supprimer cet article ?')">
+
+                                                    <i class="bi bi-trash"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {# Actions #}
+                <div class="d-flex flex-wrap justify-content-between gap-3 mt-4">
+
+                    <a href="#"
+                       class="btn symhome-btn-outline">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+
+                        Continuer mes achats
+
+                    </a>
+
+                    <form method="post"
+                          action="{{ path('panier_vider') }}">
+
+                        <input type="hidden"
+                               name="_token"
+                               value="{{ csrf_token('panier_vider') }}">
+
+                        <button type="submit"
+                                class="btn btn-outline-danger rounded-pill px-4 py-2"
+                                onclick="return confirm('Vider tout le panier ?')">
+
+                            <i class="bi bi-trash me-2"></i>
+
+                            Vider le panier
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {# Summary #}
+            <div class="col-lg-4">
+
+                <div class="card symhome-card sticky-top"
+                     style="top: 100px;">
+
+                    <div class="symhome-card-header">
+
+                        <i class="bi bi-receipt me-2"></i>
+
+                        Récapitulatif
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <div class="summary-box mb-4">
+
+                            <div class="d-flex justify-content-between mb-3">
+
+                                <span class="text-muted">
+                                    Articles ({{ panier.nombreArticles }})
+                                </span>
+
+                                <span class="fw-semibold">
+                                    {{ panier.total|number_format(2, ',', ' ') }} €
+                                </span>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-3">
+
+                                <span class="text-muted">
+                                    Livraison
+                                </span>
+
+                                <span class="text-success fw-semibold">
+                                    Gratuite
+                                </span>
+
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="fw-bold fs-5">
+                                    Total
+                                </span>
+
+                                <span class="total-price">
+                                    {{ panier.total|number_format(2, ',', ' ') }} €
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        {% if app.user %}
+
+                            <a href="{{ path('commande_recapitulatif') }}"
+                               class="btn symhome-btn w-100 py-3">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                Passer la commande
+
+                            </a>
+
+                        {% else %}
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn symhome-btn w-100 py-3">
+
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                                Se connecter pour commander
+
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

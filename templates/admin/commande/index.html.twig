@@ -163,16 +163,16 @@
 
                         <td>
 
-                            {% if commande.statut == 'en_attente' %}
+                            {% if commande.statut == 'en_attente_paiement' %}
 
                                 <span class="status status-wait">
-                                    En attente
+                                    En attente de paiement
                                 </span>
 
-                            {% elseif commande.statut == 'en_cours' %}
+                            {% elseif commande.statut == 'en_cours_livraison' %}
 
                                 <span class="status status-progress">
-                                    En cours
+                                    En cours de livraison
                                 </span>
 
                             {% elseif commande.statut == 'complétée' %}

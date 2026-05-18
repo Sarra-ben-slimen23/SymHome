@@ -1,0 +1,325 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Commande confirmée — {{ commande.numero }}{% endblock %}
+
+{% block body %}
+
+<style>
+    .symhome-gradient {
+        background: linear-gradient(135deg, #9E1C60, #561530);
+    }
+
+    .symhome-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .symhome-title {
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .symhome-text {
+        color: #000;
+    }
+
+    .symhome-muted {
+        color: #6c757d;
+    }
+
+    .symhome-btn-primary {
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-primary:hover {
+        background: #e39d10;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-dark {
+        background: #9E1C60;
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-dark:hover {
+        background: #811844;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .symhome-table thead {
+        background: #561530;
+        color: white;
+    }
+
+    .symhome-table tbody tr:hover {
+        background: rgba(245, 173, 24, 0.08);
+    }
+
+    .success-icon {
+        width: 110px;
+        height: 110px;
+        background: rgba(245, 173, 24, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+    }
+
+    .success-icon i {
+        font-size: 4rem;
+        color: #F5AD18;
+    }
+
+    .info-box {
+        background: #fff7e8;
+        border-left: 5px solid #F5AD18;
+        border-radius: 14px;
+        padding: 20px;
+    }
+
+    .badge-waiting {
+        background: #F5AD18;
+        color: #000;
+    }
+
+    .badge-progress {
+        background: #9E1C60;
+        color: white;
+    }
+
+    .badge-paid {
+        background: #198754;
+        color: white;
+    }
+
+    .total-price {
+        color: #9E1C60;
+        font-size: 1.1rem;
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            {# Success Header #}
+            <div class="text-center mb-5">
+
+                <div class="success-icon mb-4">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <h1 class="symhome-title mb-3">
+                    Commande confirmée !
+                </h1>
+
+                <p class="symhome-muted fs-5">
+                    Merci
+                    <strong>{{ commande.user.prenom }}</strong>,
+                    votre commande a bien été enregistrée.
+                </p>
+
+                <p class="symhome-muted">
+                    Un email de confirmation a été envoyé à
+                    <strong>{{ commande.user.email }}</strong>
+                </p>
+
+            </div>
+
+            {# Card #}
+            <div class="card symhome-card mb-4">
+
+                <div class="card-header symhome-gradient text-white py-4 px-4 d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5 class="mb-1 fw-bold">
+                            Commande {{ commande.numero }}
+                        </h5>
+
+                        <small>
+                            {{ commande.createdAt|date('d/m/Y à H:i') }}
+                        </small>
+                    </div>
+
+                    <div>
+                        {% if commande.statut == 'complétée' %}
+                            <span class="badge badge-paid px-3 py-2">
+                                Payée
+                            </span>
+
+                        {% elseif commande.statut == 'en_cours_livraison' %}
+                            <span class="badge badge-progress px-3 py-2">
+                                En cours
+                            </span>
+
+                        {% else %}
+                            <span class="badge badge-waiting px-3 py-2">
+                                En attente
+                            </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    {# Adresse #}
+                    <div class="info-box mb-4">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <small class="text-muted d-block mb-1">
+                                    Adresse de livraison
+                                </small>
+
+                                <strong class="symhome-text">
+                                    {{ commande.adresseLivraison }}
+                                </strong>
+                            </div>
+
+                            <div class="col-md-6">
+                                <small class="text-muted d-block mb-1">
+                                    Statut du paiement
+                                </small>
+
+                                <strong class="symhome-text">
+                                    {{ commande.statut|capitalize }}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {# Table #}
+                    <div class="table-responsive">
+
+                        <table class="table align-middle symhome-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Article</th>
+                                    <th class="text-center">Qté</th>
+                                    <th class="text-end">Prix u.</th>
+                                    <th class="text-end">Sous-total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                            {% for ligne in commande.ligneCommandes %}
+                                <tr>
+
+                                    <td class="fw-semibold">
+                                        {{ ligne.meuble.nom }}
+                                    </td>
+
+                                    <td class="text-center">
+                                        {{ ligne.quantite }}
+                                    </td>
+
+                                    <td class="text-end">
+                                        {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                                    </td>
+
+                                    <td class="text-end fw-bold">
+                                        {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €
+                                    </td>
+
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+
+                            <tfoot>
+
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold py-3">
+                                        Total
+                                    </td>
+
+                                    <td class="text-end fw-bold total-price py-3">
+                                        {{ commande.total|number_format(2, ',', ' ') }} €
+                                    </td>
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {# Actions #}
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+
+                {% if commande.statut != 'complétée' %}
+
+                    <a href="{{ path('paiement_checkout', {id: commande.id}) }}"
+                       class="btn symhome-btn-dark btn-lg px-4 py-3 rounded-pill">
+
+                        <i class="bi bi-credit-card me-2"></i>
+
+                        Payer
+                        {{ commande.total|number_format(2, ',', ' ') }} €
+
+                    </a>
+
+                {% else %}
+
+                    <span class="btn btn-success btn-lg px-4 py-3 rounded-pill disabled">
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Payée —
+                        {{ commande.total|number_format(2, ',', ' ') }} €
+
+                    </span>
+
+                {% endif %}
+
+                <a href="{{ path('commande_historique') }}"
+                   class="btn btn-outline-dark btn-lg px-4 py-3 rounded-pill">
+
+                    <i class="bi bi-clock-history me-2"></i>
+
+                    Mes commandes
+
+                </a>
+
+                <a href="#"
+                   class="btn symhome-btn-primary btn-lg px-4 py-3 rounded-pill">
+
+                    <i class="bi bi-shop me-2"></i>
+
+                    Continuer mes achats
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

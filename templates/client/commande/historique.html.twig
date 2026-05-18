@@ -1,0 +1,334 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Mes commandes{% endblock %}
+
+{% block body %}
+
+<style>
+
+    body{
+        background-color: #f8f9fa;
+    }
+
+    .symhome-title{
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .symhome-card{
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    }
+
+    .symhome-header{
+        background: linear-gradient(135deg, #9E1C60, #561530);
+        padding: 24px 30px;
+        color: white;
+    }
+
+    .symhome-header h1{
+        margin: 0;
+        font-weight: 700;
+    }
+
+    .symhome-subtitle{
+        opacity: 0.85;
+        margin-top: 6px;
+        font-size: 14px;
+    }
+
+    .symhome-table thead{
+        background: #561530;
+        color: white;
+    }
+
+    .symhome-table th{
+        border: none;
+        padding: 18px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .symhome-table td{
+        padding: 18px;
+        vertical-align: middle;
+    }
+
+    .symhome-table tbody tr{
+        transition: 0.25s;
+    }
+
+    .symhome-table tbody tr:hover{
+        background: rgba(245, 173, 24, 0.08);
+    }
+
+    .commande-number{
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .commande-price{
+        color: #9E1C60;
+        font-weight: 700;
+    }
+
+    .badge-waiting{
+        background: #F5AD18;
+        color: #000;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .badge-progress{
+        background: #9E1C60;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .badge-complete{
+        background: #198754;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .symhome-btn{
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn:hover{
+        background: #e49f13;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-outline{
+        border: 2px solid #9E1C60;
+        color: #9E1C60;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: 0.3s;
+        background: transparent;
+    }
+
+    .symhome-btn-outline:hover{
+        background: #9E1C60;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .empty-state{
+        background: white;
+        border-radius: 24px;
+        padding: 70px 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .empty-icon{
+        width: 120px;
+        height: 120px;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(245, 173, 24, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .empty-icon i{
+        font-size: 4rem;
+        color: #F5AD18;
+    }
+
+    .empty-title{
+        color: #561530;
+        font-weight: 700;
+    }
+
+</style>
+
+<div class="container py-5">
+
+    {# Header #}
+    <div class="mb-4">
+
+        <h1 class="symhome-title mb-2">
+            Mes commandes
+        </h1>
+
+        <p class="text-muted mb-0">
+            Consultez l’historique et le suivi de vos commandes.
+        </p>
+
+    </div>
+
+    {% if commandes is empty %}
+
+        {# Empty State #}
+        <div class="empty-state text-center">
+
+            <div class="empty-icon mb-4">
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            <h3 class="empty-title mb-3">
+                Aucune commande trouvée
+            </h3>
+
+            <p class="text-muted mb-4">
+                Vous n'avez pas encore passé de commande.
+            </p>
+
+            <a href="#"
+               class="btn symhome-btn px-4 py-3">
+
+                <i class="bi bi-shop me-2"></i>
+
+                Découvrir nos meubles
+
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="card symhome-card border-0">
+
+            {# Card Header #}
+            <div class="symhome-header">
+
+                <h1 class="h4">
+                    Historique des commandes
+                </h1>
+
+                <div class="symhome-subtitle">
+                    {{ commandes|length }}
+                    commande(s) trouvée(s)
+                </div>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table symhome-table align-middle mb-0">
+
+                        <thead>
+
+                            <tr>
+                                <th>Commande</th>
+                                <th>Date</th>
+                                <th class="text-center">Articles</th>
+                                <th class="text-end">Montant</th>
+                                <th class="text-center">Statut</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for commande in commandes %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="commande-number">
+                                        {{ commande.numero }}
+                                    </div>
+
+                                </td>
+
+                                <td class="text-muted">
+
+                                    {{ commande.createdAt|date('d/m/Y') }}
+
+                                </td>
+
+                                <td class="text-center fw-semibold">
+
+                                    {{ commande.ligneCommandes|length }}
+
+                                </td>
+
+                                <td class="text-end commande-price">
+
+                                    {{ commande.total|number_format(2, ',', ' ') }} €
+
+                                </td>
+
+                                <td class="text-center">
+
+                                    {% if commande.statut == 'en_attente_paiement' %}
+
+                                        <span class="badge-waiting">
+                                            En attente de paiement
+                                        </span>
+
+                                    {% elseif commande.statut == 'en_cours_livraison' %}
+
+                                        <span class="badge-progress">
+                                            En cours de livraison
+                                        </span>
+
+                                    {% elseif commande.statut == 'complétée' %}
+
+                                        <span class="badge-complete">
+                                            Complétée
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ commande.statut }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td class="text-end">
+
+                                    <a href="{{ path('commande_detail', {id: commande.id}) }}"
+                                       class="btn symhome-btn-outline px-3 py-2">
+
+                                        <i class="bi bi-eye me-1"></i>
+
+                                        Détail
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

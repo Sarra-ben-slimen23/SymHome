@@ -107,6 +107,9 @@ private ?string $emailVerificationToken = null;
     #[ORM\OneToMany(targetEntity: Avis::class, mappedBy: 'user')]
     private Collection $avis;
 
+    #[ORM\OneToOne(mappedBy: 'user', cascade: ['persist', 'remove'])]
+    private ?Panier $panier = null;
+
     public function __construct()
     {
         $this->commandes = new ArrayCollection();
@@ -381,6 +384,25 @@ public function getEmailVerificationToken(): ?string
 public function setEmailVerificationToken(?string $emailVerificationToken): static
 {
     $this->emailVerificationToken = $emailVerificationToken;
+    return $this;
+}
+
+public function getPanier(): ?Panier
+{
+    return $this->panier;
+}
+
+public function setPanier(?Panier $panier): static
+{
+    if ($panier === null && $this->panier !== null) {
+        $this->panier->setUser(null);
+    }
+
+    if ($panier !== null && $panier->getUser() !== $this) {
+        $panier->setUser($this);
+    }
+
+    $this->panier = $panier;
     return $this;
 }
 

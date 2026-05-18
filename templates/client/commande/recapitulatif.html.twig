@@ -1,0 +1,398 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Récapitulatif de la commande{% endblock %}
+
+{% block body %}
+
+<style>
+
+    body{
+        background-color: #f8f9fa;
+    }
+
+    .symhome-title{
+        color: #561530;
+        font-weight: 700;
+    }
+
+    .symhome-card{
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    }
+
+    .symhome-card-header{
+        background: linear-gradient(135deg, #9E1C60, #561530);
+        color: white;
+        padding: 20px 24px;
+        font-weight: 600;
+        border: none;
+    }
+
+    .symhome-table thead{
+        background: #561530;
+        color: white;
+    }
+
+    .symhome-table th{
+        border: none;
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .symhome-table td{
+        padding: 18px 16px;
+        vertical-align: middle;
+    }
+
+    .symhome-table tbody tr{
+        transition: 0.25s;
+    }
+
+    .symhome-table tbody tr:hover{
+        background: rgba(245, 173, 24, 0.08);
+    }
+
+    .product-image{
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 14px;
+        border: 2px solid #f1f1f1;
+    }
+
+    .product-name{
+        color: #000;
+        font-weight: 600;
+    }
+
+    .product-category{
+        color: #6c757d;
+        font-size: 13px;
+    }
+
+    .total-row{
+        background: #fff7e8;
+    }
+
+    .total-price{
+        color: #9E1C60;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .symhome-btn{
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn:hover{
+        background: #e29d11;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-outline{
+        border: 2px solid #9E1C60;
+        color: #9E1C60;
+        background: transparent;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-outline:hover{
+        background: #9E1C60;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .summary-box{
+        background: #fff7e8;
+        border-left: 5px solid #F5AD18;
+        border-radius: 16px;
+        padding: 20px;
+    }
+
+    .form-control{
+        border-radius: 14px;
+        padding: 14px;
+        border: 1px solid #ddd;
+        transition: 0.3s;
+    }
+
+    .form-control:focus{
+        border-color: #9E1C60;
+        box-shadow: 0 0 0 0.2rem rgba(158, 28, 96, 0.15);
+    }
+
+    label{
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #561530;
+    }
+
+    .alert-danger{
+        border: none;
+        border-radius: 16px;
+        background: #ffe5e5;
+        color: #842029;
+    }
+
+</style>
+
+<div class="container py-5">
+
+    {# Header #}
+    <div class="mb-5">
+
+        <h1 class="symhome-title mb-2">
+            Récapitulatif de votre commande
+        </h1>
+
+        <p class="text-muted mb-0">
+            Vérifiez vos articles et confirmez votre commande.
+        </p>
+
+    </div>
+
+    {# Flash messages #}
+    {% for message in app.flashes('danger') %}
+
+        <div class="alert alert-danger alert-dismissible fade show mb-4">
+
+            <i class="bi bi-exclamation-triangle me-2"></i>
+
+            {{ message }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+
+    {% endfor %}
+
+    <div class="row g-4">
+
+        {# Produits #}
+        <div class="col-lg-7">
+
+            <div class="card symhome-card mb-4">
+
+                <div class="symhome-card-header">
+
+                    <i class="bi bi-cart3 me-2"></i>
+
+                    Articles ({{ panier.nombreArticles }})
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table symhome-table align-middle mb-0">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Produit</th>
+                                    <th class="text-center">Qté</th>
+                                    <th class="text-end">Prix u.</th>
+                                    <th class="text-end">Sous-total</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for item in panier.panierItems %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="d-flex align-items-center gap-3">
+
+                                            {% if item.meuble.image %}
+
+                                                <img
+                                                    src="{{ asset('uploads/meubles/' ~ item.meuble.image) }}"
+                                                    alt="{{ item.meuble.nom }}"
+                                                    class="product-image"
+                                                >
+
+                                            {% endif %}
+
+                                            <div>
+
+                                                <div class="product-name">
+                                                    {{ item.meuble.nom }}
+                                                </div>
+
+                                                <div class="product-category">
+                                                    {{ item.meuble.categorie.nom }}
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="text-center fw-semibold">
+                                        {{ item.quantite }}
+                                    </td>
+
+                                    <td class="text-end">
+                                        {{ item.meuble.prix|number_format(2, ',', ' ') }} €
+                                    </td>
+
+                                    <td class="text-end fw-bold">
+                                        {{ item.sousTotal|number_format(2, ',', ' ') }} €
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                            <tfoot>
+
+                                <tr class="total-row">
+
+                                    <td colspan="3"
+                                        class="text-end fw-bold py-4">
+
+                                        Total
+
+                                    </td>
+
+                                    <td class="text-end total-price py-4">
+
+                                        {{ panier.total|number_format(2, ',', ' ') }} €
+
+                                    </td>
+
+                                </tr>
+
+                            </tfoot>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a href="{{ path('panier_index') }}"
+               class="btn symhome-btn-outline px-4 py-3">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Modifier le panier
+
+            </a>
+
+        </div>
+
+        {# Formulaire #}
+        <div class="col-lg-5">
+
+            <div class="card symhome-card">
+
+                <div class="symhome-card-header">
+
+                    <i class="bi bi-geo-alt me-2"></i>
+
+                    Adresse de livraison
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    {{ form_start(form, {
+                        action: path('commande_recapitulatif'),
+                        method: 'POST',
+                        attr: {
+                            novalidate: 'novalidate',
+                            'data-turbo': 'false'
+                        }
+                    }) }}
+
+                    {{ form_errors(form) }}
+
+                    <div class="mb-4">
+
+                        {{ form_label(form.adresseLivraison) }}
+
+                        {{ form_widget(form.adresseLivraison, {
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Entrez votre adresse complète'
+                            }
+                        }) }}
+
+                        {{ form_errors(form.adresseLivraison) }}
+
+                    </div>
+
+                    <div class="summary-box mb-4">
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span class="text-muted">
+                                Livraison
+                            </span>
+
+                            <span class="text-success fw-semibold">
+                                Gratuite
+                            </span>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span class="fw-bold fs-5">
+                                Total à payer
+                            </span>
+
+                            <span class="total-price">
+                                {{ panier.total|number_format(2, ',', ' ') }} €
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn symhome-btn w-100 btn-lg py-3">
+
+                        <i class="bi bi-check-circle me-2"></i>
+
+                        Confirmer la commande
+
+                    </button>
+
+                    {{ form_end(form) }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,271 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Paiement accepté — {{ commande.numero }}{% endblock %}
+
+{% block body %}
+
+<style>
+
+    body{
+        background-color: #f8f9fa;
+    }
+
+    .success-card{
+        border: none;
+        border-radius: 28px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .success-header{
+        background: linear-gradient(135deg, #9E1C60, #561530);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+
+    .success-icon-wrapper{
+        width: 150px;
+        height: 150px;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .success-icon{
+        font-size: 5rem;
+        color: #F5AD18;
+    }
+
+    .success-body{
+        padding: 50px 40px;
+        text-align: center;
+    }
+
+    .success-title{
+        color: #561530;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .success-text{
+        color: #6c757d;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .highlight{
+        color: #9E1C60;
+        font-weight: 700;
+    }
+
+    .payment-box{
+        background: #fff7e8;
+        border-left: 5px solid #F5AD18;
+        border-radius: 18px;
+        padding: 25px;
+        margin-top: 35px;
+        margin-bottom: 35px;
+        text-align: left;
+    }
+
+    .payment-row{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+    }
+
+    .payment-row:not(:last-child){
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .payment-label{
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .payment-value{
+        color: #000;
+        font-weight: 600;
+    }
+
+    .payment-total{
+        color: #198754;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .paid-badge{
+        background: #198754;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .symhome-btn-primary{
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 14px 28px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-primary:hover{
+        background: #e29d11;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-outline{
+        border: 2px solid #9E1C60;
+        color: #9E1C60;
+        background: transparent;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 14px 28px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-outline:hover{
+        background: #9E1C60;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card success-card">
+
+                {# Header #}
+                <div class="success-header">
+
+                    <div class="success-icon-wrapper">
+
+                        <i class="bi bi-patch-check-fill success-icon"></i>
+
+                    </div>
+
+                </div>
+
+                {# Body #}
+                <div class="success-body">
+
+                    <h1 class="success-title h2">
+                        Paiement accepté !
+                    </h1>
+
+                    <p class="success-text">
+
+                        Merci
+                        <span class="highlight">
+                            {{ commande.user.prenom }}
+                        </span>,
+
+                        votre paiement de
+
+                        <span class="highlight">
+                            {{ commande.total|number_format(2, ',', ' ') }} €
+                        </span>
+
+                        a été enregistré avec succès.
+
+                        <br><br>
+
+                        Un email de confirmation a été envoyé à
+
+                        <span class="highlight">
+                            {{ commande.user.email }}
+                        </span>.
+
+                    </p>
+
+                    {# Payment Details #}
+                    <div class="payment-box">
+
+                        <div class="payment-row">
+
+                            <span class="payment-label">
+                                Numéro de commande
+                            </span>
+
+                            <span class="payment-value">
+                                {{ commande.numero }}
+                            </span>
+
+                        </div>
+
+                        <div class="payment-row">
+
+                            <span class="payment-label">
+                                Montant payé
+                            </span>
+
+                            <span class="payment-total">
+                                {{ commande.total|number_format(2, ',', ' ') }} €
+                            </span>
+
+                        </div>
+
+                        <div class="payment-row">
+
+                            <span class="payment-label">
+                                Statut
+                            </span>
+
+                            <span class="paid-badge">
+                                Payée
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    {# Actions #}
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+
+                        <a href="{{ path('commande_detail', {id: commande.id}) }}"
+                           class="btn symhome-btn-outline">
+
+                            <i class="bi bi-receipt me-2"></i>
+
+                            Voir la commande
+
+                        </a>
+
+                        <a href="#"
+                           class="btn symhome-btn-primary">
+
+                            <i class="bi bi-shop me-2"></i>
+
+                            Continuer mes achats
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

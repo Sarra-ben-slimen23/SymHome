@@ -7,10 +7,6 @@
 
 <style>
 
-    /* =========================
-        STATUS BADGES
-    ========================= */
-
     .status-badge {
         padding: 8px 14px;
         border-radius: 50px;
@@ -33,10 +29,6 @@
         color: black;
     }
 
-    /* =========================
-        CARDS
-    ========================= */
-
     .admin-card {
         border: none;
         border-radius: 22px;
@@ -54,10 +46,6 @@
         color: white;
         padding: 18px 22px;
     }
-
-    /* =========================
-        TABLE
-    ========================= */
 
     .custom-table thead {
         background-color: #fff4d6;
@@ -92,10 +80,6 @@
         font-size: 1.2rem;
     }
 
-    /* =========================
-        SIDEBAR FORM
-    ========================= */
-
     .form-select {
         border-radius: 12px;
         padding: 10px;
@@ -127,7 +111,7 @@
 
 <div class="row g-4">
 
-    <!-- LEFT SIDE -->
+    <!-- LEFT -->
     <div class="col-lg-8">
 
         <!-- CLIENT -->
@@ -140,12 +124,24 @@
                     Client & Livraison
                 </h5>
 
-                {% if commande.statut == 'en_attente' %}
-                    <span class="status-badge status-wait">En attente</span>
-                {% elseif commande.statut == 'en_cours' %}
-                    <span class="status-badge status-progress">En cours</span>
+                {% if commande.statut == 'en_attente_paiement' %}
+
+                    <span class="status-badge status-wait">
+                        En attente paiement
+                    </span>
+
+                {% elseif commande.statut == 'en_cours_livraison' %}
+
+                    <span class="status-badge status-progress">
+                        En cours de livraison
+                    </span>
+
                 {% elseif commande.statut == 'complétée' %}
-                    <span class="status-badge status-done">Complétée</span>
+
+                    <span class="status-badge status-done">
+                        Complétée
+                    </span>
+
                 {% endif %}
 
             </div>
@@ -156,15 +152,27 @@
 
                     <div class="col-md-6">
 
-                        <p><strong>Nom :</strong> {{ commande.user.nom }} {{ commande.user.prenom }}</p>
-                        <p><strong>Email :</strong> {{ commande.user.email }}</p>
-                        <p><strong>Téléphone :</strong> {{ commande.user.telephone|default('Non renseigné') }}</p>
+                        <p>
+                            <strong>Nom :</strong>
+                            {{ commande.user.nom }} {{ commande.user.prenom }}
+                        </p>
+
+                        <p>
+                            <strong>Email :</strong>
+                            {{ commande.user.email }}
+                        </p>
+
+                        <p>
+                            <strong>Téléphone :</strong>
+                            {{ commande.user.telephone|default('Non renseigné') }}
+                        </p>
 
                     </div>
 
                     <div class="col-md-6">
 
                         <p><strong>Adresse :</strong></p>
+
                         <div class="meta-box">
                             {{ commande.adresseLivraison|nl2br }}
                         </div>
@@ -177,14 +185,16 @@
 
         </div>
 
-        <!-- ITEMS -->
+        <!-- PRODUITS -->
         <div class="card admin-card shadow-sm">
 
             <div class="card-header-gradient">
+
                 <h5 class="mb-0">
                     <i class="bi bi-box-seam me-2"></i>
                     Articles commandés
                 </h5>
+
             </div>
 
             <div class="card-body p-0">
@@ -194,12 +204,14 @@
                     <table class="table custom-table mb-0">
 
                         <thead>
+
                             <tr>
                                 <th>Produit</th>
                                 <th class="text-center">Qté</th>
                                 <th class="text-end">Prix</th>
                                 <th class="text-end">Total</th>
                             </tr>
+
                         </thead>
 
                         <tbody>
@@ -212,8 +224,11 @@
 
                                     {% if ligne.meuble.image %}
 
-                                        <img src="{{ asset(ligne.meuble.image) }}"
-                                             class="product-img">
+                                        <img
+                                            src="{{ asset('uploads/meubles/' ~ ligne.meuble.image) }}"
+                                            class="product-img"
+                                            alt="{{ ligne.meuble.nom }}"
+                                        >
 
                                     {% endif %}
 
@@ -261,10 +276,10 @@
 
     </div>
 
-    <!-- RIGHT SIDE -->
+    <!-- RIGHT -->
     <div class="col-lg-4">
 
-        <!-- STATUS UPDATE -->
+        <!-- STATUS -->
         <div class="card admin-card shadow-sm mb-3">
 
             <div class="card-header-info">
@@ -278,12 +293,16 @@
 
             <div class="card-body p-4">
 
-                <form method="post"
-                      action="{{ path('admin_commande_update_statut', {'id': commande.id}) }}">
+                <form
+                    method="post"
+                    action="{{ path('admin_commande_update_statut', {'id': commande.id}) }}"
+                >
 
-                    <input type="hidden"
-                           name="_token"
-                           value="{{ csrf_token('update_statut_' ~ commande.id) }}">
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('update_statut_' ~ commande.id) }}"
+                    >
 
                     <div class="mb-3">
 
@@ -291,27 +310,52 @@
                             Statut
                         </label>
 
-                        <select name="statut" class="form-select">
+                        <select
+                            name="statut"
+                            class="form-select"
+                            {{ commande.statut == 'en_attente_paiement' or commande.statut == 'complétée' ? 'disabled' }}
+                        >
 
-                            <option value="en_attente" {{ commande.statut == 'en_attente' ? 'selected' }}>
-                                En attente
-                            </option>
+                            {% if commande.statut == 'en_attente_paiement' %}
 
-                            <option value="en_cours" {{ commande.statut == 'en_cours' ? 'selected' }}>
-                                En cours
-                            </option>
+                                <option selected>
+                                    En attente paiement
+                                </option>
 
-                            <option value="complétée" {{ commande.statut == 'complétée' ? 'selected' }}>
-                                Complétée
-                            </option>
+                            {% elseif commande.statut == 'en_cours_livraison' %}
+
+                                <option
+                                    value="en_cours_livraison"
+                                    selected
+                                >
+                                    En cours de livraison
+                                </option>
+
+                                <option value="complétée">
+                                    Complétée
+                                </option>
+
+                            {% elseif commande.statut == 'complétée' %}
+
+                                <option selected>
+                                    Complétée
+                                </option>
+
+                            {% endif %}
 
                         </select>
 
                     </div>
 
-                    <button class="btn btn-update w-100">
+                    <button
+                        class="btn btn-update w-100"
+                        {{ commande.statut == 'en_attente_paiement' or commande.statut == 'complétée' ? 'disabled' }}
+                    >
+
                         <i class="bi bi-check-circle me-1"></i>
+
                         Valider
+
                     </button>
 
                 </form>
@@ -331,9 +375,20 @@
 
                 <div class="meta-box">
 
-                    <div><strong>ID:</strong> {{ commande.id }}</div>
-                    <div><strong>Date:</strong> {{ commande.createdAt|date('d/m/Y H:i') }}</div>
-                    <div><strong>Paiement:</strong> {{ commande.stripeSessionId|default('Hors ligne') }}</div>
+                    <div>
+                        <strong>ID:</strong>
+                        {{ commande.id }}
+                    </div>
+
+                    <div>
+                        <strong>Date:</strong>
+                        {{ commande.createdAt|date('d/m/Y H:i') }}
+                    </div>
+
+                    <div>
+                        <strong>Paiement:</strong>
+                        {{ commande.stripeSessionId|default('Hors ligne') }}
+                    </div>
 
                 </div>
 

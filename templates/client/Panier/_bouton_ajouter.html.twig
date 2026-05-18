@@ -1,0 +1,33 @@
+{#
+    Snippet à intégrer dans templates/meuble/show.html.twig (page détail du meuble)
+    Remplacez le bouton "Ajouter au panier" de votre binôme par ce bloc.
+#}
+
+{% if meuble.stock > 0 %}
+    <form method="post" action="{{ path('panier_ajouter', {id: meuble.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('panier_ajouter_' ~ meuble.id) }}">
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <label for="quantite" class="form-label mb-0 fw-medium">Quantité :</label>
+            <input type="number"
+                   id="quantite"
+                   name="quantite"
+                   value="1"
+                   min="1"
+                   max="{{ meuble.stock }}"
+                   class="form-control"
+                   style="width: 90px;">
+            <small class="text-muted">{{ meuble.stock }} disponible(s)</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-cart-plus me-2"></i>
+            Ajouter au panier
+        </button>
+    </form>
+{% else %}
+    <button class="btn btn-secondary btn-lg" disabled>
+        <i class="bi bi-x-circle me-2"></i>
+        Rupture de stock
+    </button>
+{% endif %}

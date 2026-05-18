@@ -1,0 +1,14 @@
+{#
+    Snippet à intégrer dans templates/base.html.twig (navbar)
+    La variable {{ panier_count }} est injectée automatiquement par PanierExtension.php
+#}
+
+<a href="{{ path('panier_index') }}" class="btn btn-outline-secondary position-relative">
+    <i class="bi bi-cart3"></i>
+    {% if panier_count > 0 %}
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ panier_count }}
+            <span class="visually-hidden">articles dans le panier</span>
+        </span>
+    {% endif %}
+</a>

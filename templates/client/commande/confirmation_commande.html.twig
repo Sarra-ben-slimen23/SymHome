@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de commande</title>
+
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background-color:#f8f9fa;
+            font-family:Arial, Helvetica, sans-serif;
+            color:#000;
+        }
+
+        .container{
+            max-width:700px;
+            margin:40px auto;
+            background:#ffffff;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .header{
+            background:linear-gradient(135deg, #9E1C60, #561530);
+            padding:40px 30px;
+            text-align:center;
+            color:white;
+        }
+
+        .header h1{
+            margin:0;
+            font-size:32px;
+            font-weight:bold;
+            letter-spacing:1px;
+        }
+
+        .header p{
+            margin-top:10px;
+            font-size:15px;
+            opacity:0.9;
+        }
+
+        .content{
+            padding:35px 30px;
+        }
+
+        .content p{
+            line-height:1.7;
+            font-size:15px;
+        }
+
+        .client-name{
+            color:#9E1C60;
+            font-weight:bold;
+        }
+
+        .order-box{
+            background:#fff7e8;
+            border-left:5px solid #F5AD18;
+            border-radius:12px;
+            padding:20px;
+            margin:25px 0;
+        }
+
+        .order-box strong{
+            color:#561530;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:25px;
+            overflow:hidden;
+            border-radius:12px;
+        }
+
+        thead{
+            background:#811844;
+            color:white;
+        }
+
+        th{
+            padding:14px;
+            font-size:14px;
+            text-align:left;
+        }
+
+        td{
+            padding:14px;
+            border-bottom:1px solid #eeeeee;
+            font-size:14px;
+        }
+
+        tbody tr:nth-child(even){
+            background:#fafafa;
+        }
+
+        .text-center{
+            text-align:center;
+        }
+
+        .text-right{
+            text-align:right;
+        }
+
+        .total-row td{
+            background:#f5f5f5;
+            font-weight:bold;
+            font-size:15px;
+            color:#561530;
+        }
+
+        .total-price{
+            color:#9E1C60;
+            font-size:18px;
+        }
+
+        .thank-you{
+            margin-top:35px;
+            padding:20px;
+            background:#fdf2f7;
+            border-radius:12px;
+            color:#561530;
+        }
+
+        .footer{
+            text-align:center;
+            padding:20px;
+            background:#561530;
+            color:#ffffff;
+            font-size:12px;
+        }
+
+        @media only screen and (max-width:600px){
+
+            .container{
+                margin:0;
+                border-radius:0;
+            }
+
+            .content,
+            .header{
+                padding:25px 20px;
+            }
+
+            th,
+            td{
+                padding:10px;
+                font-size:13px;
+            }
+
+            .header h1{
+                font-size:26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>SymHome</h1>
+        <p>Confirmation de votre commande</p>
+    </div>
+
+    <div class="content">
+
+        <p>
+            Bonjour
+            <span class="client-name">
+                {{ commande.user.prenom }} {{ commande.user.nom }}
+            </span>,
+        </p>
+
+        <p>
+            Votre commande a bien été enregistrée avec succès.
+            Voici le récapitulatif de votre achat :
+        </p>
+
+        <div class="order-box">
+            <p>
+                <strong>Numéro de commande :</strong>
+                {{ commande.numero }}
+            </p>
+
+            <p>
+                <strong>Date :</strong>
+                {{ commande.createdAt|date('d/m/Y à H:i') }}
+            </p>
+
+            <p>
+                <strong>Adresse de livraison :</strong>
+                {{ commande.adresseLivraison }}
+            </p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Article</th>
+                    <th class="text-center">Qté</th>
+                    <th class="text-right">Prix u.</th>
+                    <th class="text-right">Sous-total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for ligne in commande.ligneCommandes %}
+                <tr>
+                    <td>{{ ligne.meuble.nom }}</td>
+
+                    <td class="text-center">
+                        {{ ligne.quantite }}
+                    </td>
+
+                    <td class="text-right">
+                        {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                    </td>
+
+                    <td class="text-right">
+                        {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €
+                    </td>
+                </tr>
+            {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="3" class="text-right">
+                        Total
+                    </td>
+
+                    <td class="text-right total-price">
+                        {{ commande.total|number_format(2, ',', ' ') }} €
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="thank-you">
+            Merci pour votre confiance ❤️<br>
+            L’équipe SymHome vous remercie pour votre achat.
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Cet email a été envoyé automatiquement, merci de ne pas y répondre.
+    </div>
+
+</div>
+
+</body>
+</html>

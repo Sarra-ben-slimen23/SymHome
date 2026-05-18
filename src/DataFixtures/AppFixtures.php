@@ -95,7 +95,11 @@ class AppFixtures extends Fixture
         }
 
         // 4. Commandes & Lignes (pour alimenter le dashboard)
-        $statuts = ['en_attente', 'en_cours', 'complétée'];
+        $statuts = [
+            'en_attente_paiement',
+            'en_cours_livraison',
+            'complétée'
+        ];
         for ($i = 1; $i <= 20; $i++) {
             $cmd = new Commande();
             $user = $faker->randomElement($users);

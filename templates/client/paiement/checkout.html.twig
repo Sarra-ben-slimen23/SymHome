@@ -1,0 +1,308 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Paiement — {{ commande.numero }}{% endblock %}
+
+{% block body %}
+
+<style>
+
+body{
+    background: #f8f9fa;
+}
+
+/* TITRE */
+.pay-title{
+    color: #561530;
+    font-weight: 700;
+}
+
+/* CARDS */
+.pay-card{
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+.pay-header{
+    background: linear-gradient(135deg, #9E1C60, #561530);
+    color: white;
+    padding: 18px 22px;
+    font-weight: 600;
+}
+
+/* INPUTS */
+.form-control{
+    border-radius: 14px;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    transition: 0.25s;
+}
+
+.form-control:focus{
+    border-color: #9E1C60;
+    box-shadow: 0 0 0 0.2rem rgba(158, 28, 96, 0.15);
+}
+
+/* BUTTONS */
+.pay-btn{
+    background: #F5AD18;
+    border: none;
+    color: #000;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 14px;
+    transition: 0.3s;
+}
+
+.pay-btn:hover{
+    background: #e49c12;
+    transform: translateY(-2px);
+}
+
+.pay-btn-outline{
+    border: 2px solid #9E1C60;
+    color: #9E1C60;
+    background: transparent;
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 12px 18px;
+}
+
+.pay-btn-outline:hover{
+    background: #9E1C60;
+    color: white;
+}
+
+/* SUMMARY */
+.summary-item{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+.summary-total{
+    color: #9E1C60;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* SECURITY */
+.security-note{
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.badge-security{
+    background: #e7f8ed;
+    color: #198754;
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+
+</style>
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h1 class="pay-title h4">
+            <i class="bi bi-lock-fill me-2" style="color:#9E1C60;"></i>
+            Paiement sécurisé
+        </h1>
+
+        <p class="text-muted mb-0">
+            Finalisez votre commande en toute sécurité
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {# FORM #}
+        <div class="col-md-7">
+
+            <div class="card pay-card">
+
+                <div class="pay-header">
+                    <i class="bi bi-credit-card me-2"></i>
+                    Informations de paiement
+                </div>
+
+                <div class="card-body p-4">
+
+                    {{ form_start(form) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.nomCarte) }}
+                        {{ form_widget(form.nomCarte, {'attr': {'class':'form-control'}}) }}
+                        {{ form_errors(form.nomCarte) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.numeroCarte) }}
+                        <div class="input-group">
+                            <span class="input-group-text" style="background:#fff7e8;">
+                                <i class="bi bi-credit-card-2-front"></i>
+                            </span>
+                            {{ form_widget(form.numeroCarte, {
+                                'attr': {
+                                    'class': 'form-control',
+                                    'id': 'numeroCarte'
+                                }
+                            }) }}
+                        </div>
+                        {{ form_errors(form.numeroCarte) }}
+                    </div>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-7">
+                            {{ form_label(form.dateExpiration) }}
+                            {{ form_widget(form.dateExpiration, {
+                                'attr': {
+                                    'class': 'form-control',
+                                    'id': 'dateExpiration'
+                                }
+                            }) }}
+                            {{ form_errors(form.dateExpiration) }}
+                        </div>
+
+                        <div class="col-5">
+                            {{ form_label(form.cvc) }}
+                            <div class="input-group">
+                                {{ form_widget(form.cvc, {
+                                    'attr': {
+                                        'class': 'form-control',
+                                        'id': 'cvc'
+                                    }
+                                }) }}
+                                <span class="input-group-text" style="background:#fff7e8;">
+                                    <i class="bi bi-shield-lock"></i>
+                                </span>
+                            </div>
+                            {{ form_errors(form.cvc) }}
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-3">
+
+                        <a href="{{ path('paiement_annule', {id: commande.id}) }}"
+                           class="btn pay-btn-outline">
+
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Annuler
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn pay-btn flex-grow-1 btn-lg">
+
+                            <i class="bi bi-lock-fill me-2"></i>
+
+                            Payer {{ commande.total|number_format(2, ',', ' ') }} €
+
+                        </button>
+
+                    </div>
+
+                    {{ form_end(form) }}
+
+                </div>
+
+            </div>
+
+            <div class="text-center mt-3 security-note">
+                <span class="badge-security">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Paiement sécurisé — données non stockées
+                </span>
+            </div>
+
+        </div>
+
+        {# SUMMARY #}
+        <div class="col-md-5">
+
+            <div class="card pay-card">
+
+                <div class="pay-header">
+                    <i class="bi bi-receipt me-2"></i>
+                    Commande {{ commande.numero }}
+                </div>
+
+                <div class="card-body">
+
+                    {% for ligne in commande.ligneCommandes %}
+
+                        <div class="summary-item">
+
+                            <div>
+                                <div class="fw-medium">
+                                    {{ ligne.meuble.nom }}
+                                </div>
+                                <small class="text-muted">
+                                    Qté {{ ligne.quantite }} × {{ ligne.prixUnitaire|number_format(2, ',', ' ') }} €
+                                </small>
+                            </div>
+
+                            <div class="fw-semibold">
+                                {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} €
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="summary-item">
+
+                        <span class="text-muted">Livraison</span>
+                        <span class="text-success fw-semibold">Gratuite</span>
+
+                    </div>
+
+                    <div class="summary-item summary-total mt-2">
+
+                        <span>Total</span>
+
+                        <span>
+                            {{ commande.total|number_format(2, ',', ' ') }} €
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById('numeroCarte').addEventListener('input', function (e) {
+    let val = e.target.value.replace(/\D/g, '').substring(0, 16);
+    e.target.value = val.match(/.{1,4}/g)?.join(' ') ?? val;
+});
+
+document.getElementById('dateExpiration').addEventListener('input', function (e) {
+    let val = e.target.value.replace(/\D/g, '').substring(0, 4);
+    e.target.value = (val.length >= 3)
+        ? val.substring(0,2) + '/' + val.substring(2)
+        : val;
+});
+
+document.getElementById('cvc').addEventListener('input', function (e) {
+    e.target.value = e.target.value.replace(/\D/g, '').substring(0, 3);
+});
+
+</script>
+
+{% endblock %}

@@ -18,15 +18,15 @@ class AdminCommandeController extends AbstractController
     #[Route('/commande', name: 'commande_index', methods: ['GET'])]
     public function index(CommandeRepository $commandeRepository): Response
     {
-        // Trie les commandes de la plus récente à la plus ancienne
-        $commandes = $commandeRepository->findBy([], ['createdAt' => 'DESC']);
-        
+        $commandes = $commandeRepository->findBy([], [
+            'createdAt' => 'DESC'
+        ]);
+
         return $this->render('admin/commande/index.html.twig', [
             'commandes' => $commandes,
         ]);
     }
 
-    // TODO: #[IsGranted('ROLE_ADMIN')]
     #[Route('/commande/{id}', name: 'commande_show', methods: ['GET'])]
     public function show(Commande $commande): Response
     {
@@ -35,21 +35,96 @@ class AdminCommandeController extends AbstractController
         ]);
     }
 
-    // TODO: #[IsGranted('ROLE_ADMIN')]
     #[Route('/commande/{id}/statut', name: 'commande_update_statut', methods: ['POST'])]
-    public function updateStatut(Request $request, Commande $commande, EntityManagerInterface $em): Response
-    {
-        $newStatut = $request->request->get('statut');
-        $allowedStatuts = ['en_attente', 'en_cours', 'complétée'];
+    public function updateStatut(
+        Request $request,
+        Commande $commande,
+        EntityManagerInterface $em
+    ): Response {
 
-        if (in_array($newStatut, $allowedStatuts) && $this->isCsrfTokenValid('update_statut_' . $commande->getId(), $request->request->get('_token'))) {
-            $commande->setStatut($newStatut);
-            $em->flush();
-            $this->addFlash('success', 'Statut de la commande #' . $commande->getNumero() . ' mis à jour.');
-        } else {
-            $this->addFlash('error', 'Statut invalide ou erreur de sécurité.');
+        // Vérification CSRF
+        if (
+            !$this->isCsrfTokenValid(
+                'update_statut_' . $commande->getId(),
+                $request->request->get('_token')
+            )
+        ) {
+            $this->addFlash('error', 'Erreur de sécurité.');
+
+            return $this->redirectToRoute('admin_commande_show', [
+                'id' => $commande->getId()
+            ]);
         }
 
-        return $this->redirectToRoute('admin_commande_show', ['id' => $commande->getId()]);
+        $newStatut = $request->request->get('statut');
+        $currentStatut = $commande->getStatut();
+
+        /**
+         * RÈGLES :
+         *
+         * en_attente_paiement
+         * -> admin ne peut rien faire
+         *
+         * en_cours_livraison
+         * -> admin peut seulement mettre complétée
+         *
+         * complétée
+         * -> aucune modification
+         */
+
+        // COMMANDE NON PAYÉE
+        if ($currentStatut === 'en_attente_paiement') {
+
+            $this->addFlash(
+                'warning',
+                'Impossible de modifier une commande en attente de paiement.'
+            );
+
+            return $this->redirectToRoute('admin_commande_show', [
+                'id' => $commande->getId()
+            ]);
+        }
+
+        // COMMANDE EN LIVRAISON
+        if ($currentStatut === 'en_cours_livraison') {
+
+            if ($newStatut !== 'complétée') {
+
+                $this->addFlash(
+                    'error',
+                    'Une commande en cours de livraison peut seulement devenir complétée.'
+                );
+
+                return $this->redirectToRoute('admin_commande_show', [
+                    'id' => $commande->getId()
+                ]);
+            }
+
+            $commande->setStatut('complétée');
+
+            $em->flush();
+
+            $this->addFlash(
+                'success',
+                'Commande marquée comme complétée.'
+            );
+
+            return $this->redirectToRoute('admin_commande_show', [
+                'id' => $commande->getId()
+            ]);
+        }
+
+        // DÉJÀ TERMINÉE
+        if ($currentStatut === 'complétée') {
+
+            $this->addFlash(
+                'info',
+                'Cette commande est déjà complétée.'
+            );
+        }
+
+        return $this->redirectToRoute('admin_commande_show', [
+            'id' => $commande->getId()
+        ]);
     }
 }

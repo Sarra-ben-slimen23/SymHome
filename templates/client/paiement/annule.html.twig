@@ -1,0 +1,202 @@
+{% extends 'client/base_client.html.twig' %}
+
+{% block title %}Paiement annulé — {{ commande.numero }}{% endblock %}
+
+{% block body %}
+
+<style>
+
+    body{
+        background-color: #f8f9fa;
+    }
+
+    .cancel-card{
+        border: none;
+        border-radius: 28px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .cancel-header{
+        background: linear-gradient(135deg, #9E1C60, #561530);
+        padding: 35px;
+        text-align: center;
+        color: white;
+    }
+
+    .cancel-icon-wrapper{
+        width: 140px;
+        height: 140px;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cancel-icon{
+        font-size: 5rem;
+        color: #F5AD18;
+    }
+
+    .cancel-body{
+        padding: 50px 40px;
+        text-align: center;
+    }
+
+    .cancel-title{
+        color: #561530;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .cancel-text{
+        color: #6c757d;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .commande-number{
+        color: #9E1C60;
+        font-weight: 700;
+    }
+
+    .info-box{
+        background: #fff7e8;
+        border-left: 5px solid #F5AD18;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 30px;
+        margin-bottom: 35px;
+    }
+
+    .symhome-btn-primary{
+        background: #F5AD18;
+        border: none;
+        color: #000;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 14px 28px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-primary:hover{
+        background: #e19b10;
+        color: #000;
+        transform: translateY(-2px);
+    }
+
+    .symhome-btn-outline{
+        border: 2px solid #9E1C60;
+        color: #9E1C60;
+        background: transparent;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 14px 28px;
+        transition: 0.3s;
+    }
+
+    .symhome-btn-outline:hover{
+        background: #9E1C60;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+</style>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card cancel-card">
+
+                {# Header #}
+                <div class="cancel-header">
+
+                    <div class="cancel-icon-wrapper">
+
+                        <i class="bi bi-x-circle-fill cancel-icon"></i>
+
+                    </div>
+
+                </div>
+
+                {# Body #}
+                <div class="cancel-body">
+
+                    <h1 class="cancel-title h2">
+                        Paiement annulé
+                    </h1>
+
+                    <p class="cancel-text">
+
+                        Vous avez annulé le paiement de la commande
+
+                        <span class="commande-number">
+                            {{ commande.numero }}
+                        </span>.
+
+                        <br><br>
+
+                        Votre commande est toujours enregistrée
+                        et vous pouvez reprendre le paiement
+                        à tout moment.
+
+                    </p>
+
+                    <div class="info-box">
+
+                        <div class="fw-semibold mb-2"
+                             style="color:#561530;">
+
+                            Votre panier est conservé
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            Aucun article n’a été supprimé.
+                            Vous pouvez réessayer le paiement
+                            quand vous le souhaitez.
+
+                        </small>
+
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+
+                        <a href="{{ path('paiement_checkout', {id: commande.id}) }}"
+                           class="btn symhome-btn-primary">
+
+                            <i class="bi bi-credit-card me-2"></i>
+
+                            Réessayer le paiement
+
+                        </a>
+
+                        <a href="{{ path('commande_historique') }}"
+                           class="btn symhome-btn-outline">
+
+                            <i class="bi bi-clock-history me-2"></i>
+
+                            Mes commandes
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

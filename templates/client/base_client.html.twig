@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SymHome{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #F5AD18;
+            --dark:    #561530;
+            --dark2:   #9E1C60;
+            --bg:      #f6f7fb;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── NAVBAR ─────────────────────────────── */
+        .navbar-client {
+            background: linear-gradient(90deg, var(--dark), var(--dark2));
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .brand:hover { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 10px;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: var(--primary);
+            color: black;
+            font-weight: 700;
+        }
+
+        /* ── PANIER BADGE ───────────────────────── */
+        .panier-link {
+            position: relative;
+        }
+
+        .panier-badge {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            background: #dc3545;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        /* ── PARTIE DROITE NAVBAR ───────────────── */
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .user-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn-logout {
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .btn-login {
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        /* ── MAIN ───────────────────────────────── */
+        .main {
+            padding: 30px;
+        }
+
+        /* ── TOPBAR TITRE DE PAGE ───────────────── */
+        .topbar {
+            background: white;
+            padding: 16px 22px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar h4 {
+            margin: 0;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        /* ── CONTENU ────────────────────────────── */
+        .content {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        /* ── ALERTS ─────────────────────────────── */
+        .alert {
+            border-radius: 12px;
+            border: none;
+        }
+
+        /* ── FOOTER ─────────────────────────────── */
+        .footer-client {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.82rem;
+            margin-top: 10px;
+        }
+
+        /* ── RESPONSIVE ─────────────────────────── */
+        @media (max-width: 992px) {
+            .navbar-client {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .navbar-left {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                width: 100%;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+
+            .navbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .main {
+                padding: 16px;
+            }
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+
+{% set current = app.request.get('_route') %}
+
+<!-- ══ NAVBAR CLIENT ══════════════════════════════════════════════ -->
+<div class="navbar-client">
+
+    <div class="navbar-left">
+
+        <!-- LOGO -->
+        <a href="{{ path('app_home') }}" class="brand">
+            <i class="bi bi-house-heart text-warning"></i> SymHome
+        </a>
+
+        <!-- MENU -->
+        <div class="nav-links">
+
+            {# <a href="{{ path('app_meuble_index') }}"
+               class="{{ current starts with 'app_meuble' ? 'active' }}">
+                <i class="bi bi-grid"></i>
+                Catalogue
+            </a> #}
+            <a href="#"
+               class="{{ current starts with 'app_meuble' ? 'active' }}">
+                <i class="bi bi-grid"></i>
+                Catalogue
+            </a>
+            {% if app.user %}
+
+                <a href="{{ path('commande_historique') }}"
+                   class="{{ current starts with 'commande_historique' ? 'active' }}">
+                    <i class="bi bi-clock-history"></i>
+                    Mes commandes
+                </a>
+
+                <a href="{{ path('commande_recapitulatif') }}"
+                   class="{{ current starts with 'commande_recapitulatif' ? 'active' }}">
+                    <i class="bi bi-receipt"></i>
+                    Passer commande
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- ── DROITE : panier + user ────────────────────────────── -->
+    <div class="navbar-right">
+
+        {% if app.user %}
+
+            {# Panier avec badge #}
+            <a href="{{ path('panier_index') }}"
+               class="nav-links panier-link {% if current starts with 'panier' %}active{% endif %}"
+               style="position:relative; color: rgba(255,255,255,0.85); text-decoration:none;
+                      padding: 9px 15px; border-radius: 10px; display:flex; align-items:center; gap:7px;
+                      font-weight:500; font-size:0.9rem; transition:0.3s ease;">
+                <i class="bi bi-cart3" style="font-size: 1.2rem;"></i>
+                Panier
+                {% if panier_count is defined and panier_count > 0 %}
+                    <span class="panier-badge">{{ panier_count }}</span>
+                {% endif %}
+            </a>
+
+            {# Nom de l'utilisateur #}
+            <span class="user-name">
+                <i class="bi bi-person-circle"></i>
+                {{ app.user.prenom ?? app.user.email }}
+            </span>
+
+            {# Déconnexion #}
+            <a href="{{ path('app_logout') }}"
+               class="btn btn-warning btn-sm btn-logout">
+                <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+            </a>
+
+        {% else %}
+
+            {# Connexion #}
+            <a href="{{ path('app_login') }}" class="btn-login">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Connexion
+            </a>
+
+            {# Inscription #}
+            <a href="{{ path('app_register') }}"
+               class="btn btn-warning btn-sm btn-logout">
+                <i class="bi bi-person-plus me-1"></i>Inscription
+            </a>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════ -->
+<div class="main">
+
+
+
+    <!-- FLASH MESSAGES -->
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show mb-3" role="alert">
+                <i class="bi bi-{% if label == 'success' %}check-circle{% elseif label == 'danger' or label == 'error' %}x-circle{% elseif label == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %} me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <!-- CONTENU -->
+    <div class="content">
+        {% block body %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-client">
+        &copy; {{ "now"|date("Y") }} SymHome — Tous droits réservés.
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+
+</body>
+</html>
