@@ -16,18 +16,17 @@ class MeubleRepository extends ServiceEntityRepository
         parent::__construct($registry, Meuble::class);
     }
 
-    public function findBestSellingMeuble(): ?\App\Entity\Meuble 
-{
-    return $this->createQueryBuilder('m')
-        ->select('m, SUM(lc.quantite) AS HIDDEN total_qty')
-        ->leftJoin('m.ligneCommandes', 'lc')
-        ->groupBy('m.id')
-        ->orderBy('total_qty', 'DESC')
-        ->setMaxResults(1)
-        ->getQuery()
-        ->getOneOrNullResult();
-}
-
+    public function findBestSellingMeuble(): ?Meuble
+    {
+        return $this->createQueryBuilder('m')
+            ->select('m, SUM(lc.quantite) AS HIDDEN total_qty')
+            ->leftJoin('m.ligneCommandes', 'lc')
+            ->groupBy('m.id')
+            ->orderBy('total_qty', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 
     //    /**
     //     * @return Meuble[] Returns an array of Meuble objects
@@ -53,4 +52,29 @@ class MeubleRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+
+
+
+public function findAllWithFilters(string $searchTerm = '', ?int $categorieId = null): array
+{
+    $qb = $this->createQueryBuilder('m')
+        ->leftJoin('m.categorie', 'c')
+        ->addSelect('c');
+    
+    // Filtre par nom
+    if (!empty($searchTerm)) {
+        $qb->andWhere('m.nom LIKE :searchTerm')
+           ->setParameter('searchTerm', '%' . $searchTerm . '%');
+    }
+    
+    // Filtre par catégorie (seulement si un ID est fourni)
+    if ($categorieId !== null) {
+        $qb->andWhere('m.categorie = :categorieId')
+           ->setParameter('categorieId', $categorieId);
+    }
+    
+    return $qb->getQuery()->getResult();
+}
+
 }

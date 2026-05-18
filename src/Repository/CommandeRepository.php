@@ -16,28 +16,28 @@ class CommandeRepository extends ServiceEntityRepository
         parent::__construct($registry, Commande::class);
     }
 
-    
-    public function getChiffreAffaires(): float 
-{
-    return (float) ($this->createQueryBuilder('c')
-        ->select('SUM(c.total)')
-        ->where('c.statut = :statut')
-        ->setParameter('statut', 'complétée')
-        ->getQuery()
-        ->getSingleScalarResult() ?: 0);
-}
+    public function getChiffreAffaires(): float
+    {
+        return (float) ($this->createQueryBuilder('c')
+            ->select('SUM(c.total)')
+            ->where('c.statut = :statut')
+            ->setParameter('statut', 'complétée')
+            ->getQuery()
+            ->getSingleScalarResult() ?: 0);
+    }
 
-public function findMonthlySales(): array 
-{
-    return $this->createQueryBuilder('c')
-        ->select("SUBSTRING(c.createdAt, 1, 7) AS month, SUM(c.total) AS total")
-        ->where('c.statut = :statut')
-        ->setParameter('statut', 'complétée')
-        ->groupBy('month')
-        ->orderBy('month', 'ASC')
-        ->getQuery()
-        ->getResult();
-}
+    public function findMonthlySales(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select("SUBSTRING(c.createdAt, 1, 7) AS month, SUM(c.total) AS total")
+            ->where('c.statut = :statut')
+            ->setParameter('statut', 'complétée')
+            ->groupBy('month')
+            ->orderBy('month', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Commande[] Returns an array of Commande objects
     //     */

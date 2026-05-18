@@ -41,4 +41,26 @@ class LigneCommandeRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+
+
+    //  Méthode pour filtrer par recherche + catégorie
+    public function findAllWithFilters(?string $searchTerm = '', ?int $categorieId = null): array
+    {
+        $qb = $this->createQueryBuilder('m');
+
+        // Filtre par terme de recherche (nom du meuble)
+        if ($searchTerm) {
+            $qb->andWhere('m.nom LIKE :term')
+               ->setParameter('term', '%' . $searchTerm . '%');
+        }
+
+        // Filtre par catégorie
+        if ($categorieId) {
+            $qb->andWhere('m.categorie = :categorie')
+               ->setParameter('categorie', $categorieId);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

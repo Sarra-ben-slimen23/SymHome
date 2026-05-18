@@ -1,0 +1,352 @@
+{% extends 'base.html.twig' %}
+
+
+{% block title %}Nos Meubles - SymHome{% endblock %}
+
+{% block stylesheets %}
+<style>
+    :root {
+        --primary: #F5AD18;
+        --dark: #561530;
+        --dark2: #9E1C60;
+        --bg: #f6f7fb;
+    }
+
+    .hero-section {
+        background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+        color: white;
+        padding: 60px 0;
+        margin-bottom: 40px;
+    }
+
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .hero-section .highlight {
+        color: var(--primary);
+        font-style: italic;
+    }
+
+    .filter-section {
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 40px;
+    }
+
+    .filter-section label {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 8px;
+    }
+
+    .filter-section .form-control,
+    .filter-section .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+    }
+
+    .filter-section .form-control:focus,
+    .filter-section .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(245, 173, 24, 0.25);
+    }
+
+    .btn-filter {
+        background: var(--dark);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-filter:hover {
+        background: var(--dark2);
+        transform: translateY(-2px);
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        background: #f8f8f8;
+    }
+
+    .product-body {
+        padding: 20px;
+    }
+
+    .product-category {
+        display: inline-block;
+        background: var(--dark2);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .product-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .product-stock {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .stock-available {
+        color: #28a745;
+        font-weight: 600;
+    }
+
+    .stock-low {
+        color: #ffc107;
+        font-weight: 600;
+    }
+
+    .stock-out {
+        color: #dc3545;
+        font-weight: 600;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn-detail {
+        flex: 1;
+        background: transparent;
+        border: 2px solid var(--dark);
+        color: var(--dark);
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .btn-detail:hover {
+        background: var(--dark);
+        color: white;
+    }
+
+    .btn-cart {
+        flex: 1;
+        background: var(--primary);
+        border: none;
+        color: var(--dark);
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-cart:hover:not(:disabled) {
+        background: var(--dark);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-cart:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .no-products {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 16px;
+        color: #666;
+    }
+
+    .no-products i {
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1>Nos Meubles</h1>
+                <p class="lead">Découvrez notre collection <span class="highlight">exclusive</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <form method="get" action="{{ path('app_meuble_index') }}">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label for="search" class="form-label">
+                        <i class="bi bi-search"></i> Rechercher un meuble
+                    </label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        id="search" 
+                        name="search" 
+                        placeholder="Nom du meuble..."
+                        value="{{ searchTerm }}"
+                    >
+                </div>
+                <div class="col-md-5">
+                    <label for="categorie" class="form-label">
+                        <i class="bi bi-folder"></i> Filtrer par catégorie
+                    </label>
+                    <select class="form-select" id="categorie" name="categorie">
+                        <option value="">Toutes les catégories</option>
+                        {% for categorie in categories %}
+                            <option value="{{ categorie.id }}" {{ categorieId == categorie.id ? 'selected' : '' }}>
+                                {{ categorie.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-filter w-100">
+                        <i class="bi bi-funnel"></i> Filtrer
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        {% if searchTerm or categorieId %}
+        <div class="mt-3">
+            <a href="{{ path('app_meuble_index') }}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Réinitialiser les filtres
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Products Grid -->
+    {% if meubles|length > 0 %}
+        <div class="products-grid">
+            {% for meuble in meubles %}
+                <div class="product-card">
+                    {% set imagePath = meuble.image ? (meuble.image starts with 'uploads/' ? meuble.image : 'uploads/meubles/' ~ meuble.image) : 'uploads/meubles/placeholder.jpg' %}
+                    <img 
+                        src="{{ asset(imagePath) }}"
+                        alt="{{ meuble.nom }}"
+                        class="product-image"
+                    >
+                    
+                    <div class="product-body">
+                        <span class="product-category">
+                            {{ meuble.categorie.nom }}
+                        </span>
+                        
+                        <h3 class="product-title">{{ meuble.nom }}</h3>
+                        
+                        <div class="product-price">
+                            {{ meuble.prix|number_format(2, ',', ' ') }} TND
+                        </div>
+                        
+                        <div class="product-stock">
+                            {% if meuble.stock > 10 %}
+                                <span class="stock-available">
+                                    <i class="bi bi-check-circle"></i> En stock ({{ meuble.stock }})
+                                </span>
+                            {% elseif meuble.stock > 0 %}
+                                <span class="stock-low">
+                                    <i class="bi bi-exclamation-circle"></i> Stock limité ({{ meuble.stock }})
+                                </span>
+                            {% else %}
+                                <span class="stock-out">
+                                    <i class="bi bi-x-circle"></i> Rupture de stock
+                                </span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="product-actions">
+                            <a href="{{ path('app_meuble_show', {id: meuble.id}) }}" class="btn-detail">
+                                <i class="bi bi-eye"></i> Voir détail
+                            </a>
+                            
+                            {% if meuble.stock > 0 %}
+                                <button class="btn btn-cart" onclick="addToCart({{ meuble.id }})">
+                                    <i class="bi bi-cart-plus"></i> Ajouter
+                                </button>
+                            {% else %}
+                                <button class="btn btn-cart" disabled>
+                                    Indisponible
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-products">
+            <i class="bi bi-box-seam"></i>
+            <h3>Aucun meuble trouvé</h3>
+            <p>Essayez de modifier vos critères de recherche</p>
+            <a href="{{ path('app_meuble_index') }}" class="btn btn-primary mt-3">
+                Voir tous les produits
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function addToCart(meubleId) {
+    // TODO: Implémenter l'ajout au panier (sera fait plus tard)
+    alert('Produit ajouté au panier ! (Fonctionnalité à implémenter)');
+}
+</script>
+{% endblock %}
