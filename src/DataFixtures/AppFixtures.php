@@ -14,7 +14,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface; // ✅ 
 
 class AppFixtures extends Fixture
 {
-    // ✅ Injection du service de hachage via le constructeur
+    //  Injection du service de hachage via le constructeur
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher
     ) {}
@@ -39,15 +39,15 @@ class AppFixtures extends Fixture
         }
 
         // 2. Utilisateurs
-        // ✅ CRÉATION DU COMPTE ADMIN AVEC MOT DE PASSE HASHÉ
+        //  CRÉATION DU COMPTE ADMIN AVEC MOT DE PASSE HASHÉ
         $admin = new User();
         $admin->setEmail('admin1@symhome.tn')
               ->setNom('Admin')
               ->setPrenom('SymHome')
               ->setTelephone('+216 22 333 444')
               ->setAdresse('123 Avenue SymHome, Tunis')
-              ->setRoles(['ROLE_ADMIN']) // ✅ Rôle administrateur
-              ->setIsVerified(true)       // ✅ Compte actif
+              ->setRoles(['ROLE_ADMIN']) //  Rôle administrateur
+              ->setIsVerified(true)       //  Compte actif
               ->setCreatedAt(new \DateTimeImmutable('-1 year'));
         
         // 🔐 Hachage sécurisé du mot de passe "admin123"

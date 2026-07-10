@@ -57,7 +57,7 @@ class Meuble
     /**
      * @var Collection<int, LigneCommande>
      */
-    #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'meuble')]
+    #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'meuble', cascade: ['remove'], orphanRemoval: true)]
     private Collection $ligneCommandes;
 
     /**

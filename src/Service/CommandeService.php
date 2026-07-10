@@ -75,13 +75,13 @@ class CommandeService
         $this->em->persist($commande);
         $this->em->flush();
 
-        // ✅ CORRECTION : le panier est vidé ICI après la création de la commande
+        //  CORRECTION : le panier est vidé ICI après la création de la commande
         // mais AVANT le paiement — car la commande est déjà enregistrée en BDD.
         // Le paiement ne fait que changer le statut en "en_cours_livraison".
         $this->panierService->viderPanier();
 
         return $commande;
-        // ❌ SUPPRIMÉ : $this->envoyerEmailConfirmation($commande) ici
+        //  SUPPRIMÉ : $this->envoyerEmailConfirmation($commande) ici
         // L'email est envoyé APRÈS le paiement réussi, pas après la création.
     }
 

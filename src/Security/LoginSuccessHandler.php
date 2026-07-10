@@ -18,14 +18,14 @@ class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token): RedirectResponse
     {
-        // 🔐 Si l'utilisateur a ROLE_ADMIN → redirige vers le dashboard admin
+        //  Si l'utilisateur a ROLE_ADMIN -> redirige vers le dashboard admin
         if ($this->authChecker->isGranted('ROLE_ADMIN')) {
             return new RedirectResponse(
                 $this->urlGenerator->generate('admin_dashboard')
             );
         }
 
-        // 👤 Sinon → redirige vers la page d'accueil publique
+        //  Sinon → redirige vers la page d'accueil publique
         // Remplace 'app_home' par le nom de ta route d'accueil si différent
         return new RedirectResponse(
             $this->urlGenerator->generate('app_home')

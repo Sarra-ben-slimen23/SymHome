@@ -27,7 +27,7 @@ class RegistrationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // 🔐 Hasher le mot de passe
+            //  Hasher le mot de passe
             $user->setPassword(
                 $passwordHasher->hashPassword(
                     $user,
@@ -35,7 +35,7 @@ class RegistrationController extends AbstractController
                 )
             );
 
-            // 🔑 Générer un token unique
+            //  Générer un token unique
             $user->setEmailVerificationToken(Uuid::v4()->toRfc4122());
             $user->setIsVerified(false);
             $user->setRoles(['ROLE_USER']);
